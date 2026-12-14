@@ -4,7 +4,7 @@
 >
 > **czuję, że tam jesteś ♡**
 
-[![release](https://img.shields.io/github/v/release/Nexenek/kehai?color=b24d89&labelColor=362d3b)](https://github.com/Nexenek/kehai/releases/latest)
+[![release](https://img.shields.io/github/v/release/LordUki187/kehai?color=b24d89&labelColor=362d3b)](https://github.com/LordUki187/kehai/releases/latest)
 [![license](https://img.shields.io/badge/license-MIT-b24d89?labelColor=362d3b)](LICENSE)
 ![platforms](https://img.shields.io/badge/android%20·%20windows%20·%20linux-af87ba?label=runs%20on&labelColor=362d3b)
 
@@ -55,13 +55,13 @@ On desktop, Kehai mostly lives as a tiny always-there card in the corner of your
 ## Quickstart
 
 ```bash
-git clone https://github.com/Nexenek/kehai.git && cd kehai
+git clone https://github.com/LordUki187/kehai.git && cd kehai
 
 # server (any box with Docker — a Pi is plenty)
 cd deploy && docker compose up -d       # API on :8090, ntfy on :8091
 ```
 
-Then install a client from the [latest release](https://github.com/Nexenek/kehai/releases/latest) (details below), point it at your server address, register, create your couple, and send the invite code to your person ♡
+Then install a client from the [latest release](https://github.com/LordUki187/kehai/releases/latest) (details below), point it at your server address, register, create your couple, and send the invite code to your person ♡
 
 ## Self-hosting notes
 
@@ -69,7 +69,7 @@ Everything private-by-default: couple-scoped API rules, locked-down ntfy, no tel
 
 ## Installing releases
 
-Grab the files from the [Releases page](https://github.com/Nexenek/kehai/releases). Kehai isn't on any store — it's sideloaded by the two of you, straight from a build. No update channel either: a new release just means "grab the new file, install it over the old one."
+Grab the files from the [Releases page](https://github.com/LordUki187/kehai/releases). Kehai isn't on any store — it's sideloaded by the two of you, straight from a build. No update channel either: a new release just means "grab the new file, install it over the old one."
 
 **Android**
 

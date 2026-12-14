@@ -69,7 +69,7 @@ class UpdateService extends ChangeNotifier {
   /// Where the app looks. Unauthenticated; the endpoint already excludes
   /// drafts and prereleases, which is the entire release-side contract.
   static final Uri latestReleaseUrl = Uri.parse(
-    'https://api.github.com/repos/Nexenek/kehai/releases/latest',
+    'https://api.github.com/repos/LordUki187/kehai/releases/latest',
   );
 
   /// Whether this build is allowed to update itself at all — see
