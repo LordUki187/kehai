@@ -166,7 +166,7 @@ class _NoteDialogContentState extends State<_NoteDialogContent> {
                       child: BevelBox(
                         color: c.colorOf(colors),
                         style: selected ? BevelStyle.sunken : BevelStyle.raised,
-                        thickness: selected ? 3 : 2,
+                        thickness: selected ? 2 : 1,
                         padding: const EdgeInsets.all(10),
                         child: const SizedBox(width: 16, height: 16),
                       ),

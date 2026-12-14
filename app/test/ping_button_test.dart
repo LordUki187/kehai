@@ -4,10 +4,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:couples_app/domain/models/ping.dart';
 import 'package:couples_app/ui/core/strings/app_strings.dart';
 import 'package:couples_app/ui/core/theme/app_theme.dart';
+import 'package:couples_app/ui/core/widgets/pixel_heart.dart';
 import 'package:couples_app/ui/features/pings/ping_button.dart';
 
-Widget _host(Widget child) =>
-    MaterialApp(theme: AppTheme.light(), home: Scaffold(body: child));
+Widget _host(Widget child) => MaterialApp(
+  theme: AppTheme.dark(),
+  home: Scaffold(body: child),
+);
 
 void main() {
   group('ThinkingOfYouButton', () {
@@ -15,9 +18,7 @@ void main() {
       tester,
     ) async {
       final sent = <PingKind>[];
-      await tester.pumpWidget(
-        _host(ThinkingOfYouButton(onSend: sent.add)),
-      );
+      await tester.pumpWidget(_host(ThinkingOfYouButton(onSend: sent.add)));
 
       expect(find.text(AppStrings.pingButtonLabel), findsOneWidget);
       await tester.tap(find.byKey(const Key('ping-send-button')));
@@ -66,9 +67,7 @@ void main() {
     ) async {
       for (final kind in PingKind.values) {
         final sent = <PingKind>[];
-        await tester.pumpWidget(
-          _host(ThinkingOfYouButton(onSend: sent.add)),
-        );
+        await tester.pumpWidget(_host(ThinkingOfYouButton(onSend: sent.add)));
 
         await tester.tap(find.byKey(const Key('ping-kind-affordance')));
         await tester.pumpAndSettle();
@@ -110,14 +109,21 @@ void main() {
       expect(find.text(AppStrings.pingKindPickerTitle), findsNothing);
     });
 
-    testWidgets('every kind shows its kaomoji in the picker', (tester) async {
+    testWidgets('every kind shows its icon in the picker', (tester) async {
       await tester.pumpWidget(_host(ThinkingOfYouButton(onSend: (_) {})));
       await tester.tap(find.byKey(const Key('ping-kind-affordance')));
       await tester.pumpAndSettle();
 
       for (final kind in PingKind.values) {
-        expect(find.text(kind.kaomoji), findsOneWidget);
-        expect(find.text(kind.label), findsOneWidget);
+        expect(find.byType(PixelHeartIcon), findsNWidgets(2));
+        expect(find.byIcon(Icons.people_outline), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(Key('ping-kind-${kind.id}')),
+            matching: find.text(kind.label),
+          ),
+          findsOneWidget,
+        );
       }
     });
   });

@@ -190,7 +190,7 @@ void main() {
     });
 
     test('no base layer means no scene at all — a floating outfit is worse '
-        'than the kaomoji', () {
+        'than the mood badge', () {
       final scene = resolveArtScene([
         _layer('bg', slot: ArtSlot.background),
         _layer('fit', slot: ArtSlot.outfit),

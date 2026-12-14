@@ -13,7 +13,7 @@ import 'calendar_view_model.dart';
 import 'day_events_dialog.dart';
 import 'event_dialog.dart';
 
-/// The "calendar" RetroWindow: month navigation, the pixel month grid
+/// The calendar window: month navigation and a month grid
 /// (Monday-first, up to 3 event dots per day, today outlined), and the
 /// upcoming strip underneath. Mirrors `CountdownsWindow`'s shape — a
 /// ListenableBuilder-free window handed a live [CalendarViewModel], plus one
@@ -23,8 +23,7 @@ class CalendarWindow extends StatelessWidget {
 
   final CalendarViewModel viewModel;
 
-  /// Makes the window's ♥ functional when it's shown inside the desktop
-  /// companion drawer; decorative (null) in the other layouts.
+  /// Optional close action for the desktop companion drawer.
   final VoidCallback? onClose;
 
   void _openDayList(BuildContext context, DateTime day) {
@@ -76,7 +75,7 @@ class CalendarWindow extends StatelessWidget {
                 child: PixelButton(
                   key: const Key('calendar-add'),
                   primary: true,
-                  icon: Icons.favorite,
+                  icon: Icons.add,
                   label: AppStrings.calendarAddEvent,
                   onPressed: () => _openAdd(context),
                 ),
@@ -101,7 +100,7 @@ class _MonthHeader extends StatelessWidget {
       children: [
         _NavGlyphButton(
           buttonKey: const Key('calendar-prev-month'),
-          glyph: '‹',
+          icon: Icons.chevron_left_rounded,
           tooltip: AppStrings.calendarPrevMonthTooltip,
           onTap: viewModel.prevMonth,
         ),
@@ -109,13 +108,16 @@ class _MonthHeader extends StatelessWidget {
           child: Center(
             child: Text(
               viewModel.visibleMonthLabel,
-              style: AppTextStyles.heading.copyWith(fontSize: 15, color: colors.ink),
+              style: AppTextStyles.heading.copyWith(
+                fontSize: 15,
+                color: colors.ink,
+              ),
             ),
           ),
         ),
         _NavGlyphButton(
           buttonKey: const Key('calendar-next-month'),
-          glyph: '›',
+          icon: Icons.chevron_right_rounded,
           tooltip: AppStrings.calendarNextMonthTooltip,
           onTap: viewModel.nextMonth,
         ),
@@ -142,13 +144,13 @@ class _MonthHeader extends StatelessWidget {
 class _NavGlyphButton extends StatelessWidget {
   const _NavGlyphButton({
     required this.buttonKey,
-    required this.glyph,
+    required this.icon,
     required this.tooltip,
     required this.onTap,
   });
 
   final Key buttonKey;
-  final String glyph;
+  final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
 
@@ -167,12 +169,7 @@ class _NavGlyphButton extends StatelessWidget {
             constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
             child: BevelBox(
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-              child: Center(
-                child: Text(
-                  glyph,
-                  style: AppTextStyles.heading.copyWith(color: colors.ink),
-                ),
-              ),
+              child: Center(child: Icon(icon, size: 20, color: colors.ink)),
             ),
           ),
         ),
@@ -205,7 +202,9 @@ class _MonthGrid extends StatelessWidget {
                 child: Center(
                   child: Text(
                     label,
-                    style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+                    style: AppTextStyles.caption.copyWith(
+                      color: colors.mutedInk,
+                    ),
                   ),
                 ),
               ),
@@ -271,7 +270,9 @@ class _DayCell extends StatelessWidget {
           cursor: SystemMouseCursors.click,
           child: Container(
             decoration: today
-                ? BoxDecoration(border: Border.all(color: colors.accent, width: 2))
+                ? BoxDecoration(
+                    border: Border.all(color: colors.accent, width: 2),
+                  )
                 : null,
             child: BevelBox(
               color: selected ? colors.accent2 : colors.surface,

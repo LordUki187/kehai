@@ -59,24 +59,24 @@ void main() {
       expect(data, const PartnerWidgetData());
     });
 
-    test('maps partner name and mood kaomoji', () {
+    test('maps partner name and mood label', () {
       final data = buildPartnerWidgetData(
         partnerName: 'mati',
         status: _status(moodId: 'sleepy'),
         partnerDevices: const [],
       );
       expect(data.partnerName, 'mati');
-      expect(data.moodKaomoji, '(￣o￣) zzZ');
+      expect(data.moodLabel, 'sleepy');
     });
 
-    test('no kaomoji when the partner has no status yet', () {
+    test('no mood label when the partner has no status yet', () {
       final data = buildPartnerWidgetData(
         partnerName: 'mati',
         status: null,
         partnerDevices: const [],
       );
       expect(data.partnerName, 'mati');
-      expect(data.moodKaomoji, isNull);
+      expect(data.moodLabel, isNull);
       expect(data.updatedEpochMs, isNull);
     });
 

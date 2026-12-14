@@ -68,7 +68,7 @@ Future<QuestionsViewModel> _pumpWindow(
 
   await tester.pumpWidget(
     MaterialApp(
-      theme: AppTheme.light(),
+      theme: AppTheme.dark(),
       home: Scaffold(body: DailyQuestionWindow(viewModel: viewModel)),
     ),
   );
@@ -141,7 +141,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(body: DailyQuestionWindow(viewModel: viewModel)),
         ),
       );

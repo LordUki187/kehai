@@ -6,6 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/widgets/bevel_box.dart';
 import '../../core/widgets/pixel_button.dart';
+import '../../core/widgets/pixel_heart.dart';
 import '../../core/widgets/retro_window.dart';
 
 /// The chunky "thinking of you ♡" button that lives on the partner card,
@@ -60,17 +61,13 @@ class ThinkingOfYouButton extends StatelessWidget {
                 label: justSent
                     ? AppStrings.pingSentLabel
                     : AppStrings.pingButtonLabel,
-                onPressed: enabled
-                    ? () => onSend(PingKind.thinking)
-                    : null,
+                onPressed: enabled ? () => onSend(PingKind.thinking) : null,
               ),
             ),
           ),
         ),
         const SizedBox(width: 6),
-        _PingKindAffordance(
-          onTap: enabled ? () => _pick(context) : null,
-        ),
+        _PingKindAffordance(onTap: enabled ? () => _pick(context) : null),
       ],
     );
   }
@@ -100,12 +97,10 @@ class _PingKindAffordance extends StatelessWidget {
               key: const Key('ping-kind-affordance'),
               color: colors.chrome,
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 12),
-              child: Text(
-                '▾',
-                style: AppTextStyles.button.copyWith(
-                  color: colors.ink,
-                  height: 1,
-                ),
+              child: Icon(
+                Icons.expand_more_rounded,
+                size: 18,
+                color: colors.ink,
               ),
             ),
           ),
@@ -168,10 +163,10 @@ class _PingKindRow extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           child: Row(
             children: [
-              Text(
-                kind.kaomoji,
-                style: AppTextStyles.body1.copyWith(color: colors.accent),
-              ),
+              if (kind == PingKind.hug)
+                Icon(Icons.people_outline, size: 20, color: colors.accent)
+              else
+                PixelHeartIcon(size: 20, color: colors.accent),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
@@ -245,14 +240,11 @@ class _MiniPingHeartState extends State<MiniPingHeart> {
               width: 24,
               height: 20,
               child: Center(
-                child: Text(
-                  '♥︎',
+                child: PixelHeartIcon(
                   key: const Key('mini-ping-heart'),
-                  style: AppTextStyles.caption.copyWith(
-                    color: color,
-                    height: 1,
-                    shadows: widget.legible ? _miniHeartHalo : null,
-                  ),
+                  size: 14,
+                  color: color,
+                  outline: widget.legible ? colors.ink : colors.bg,
                 ),
               ),
             ),
@@ -262,9 +254,3 @@ class _MiniPingHeartState extends State<MiniPingHeart> {
     );
   }
 }
-
-/// Same dark-under-light halo the mini card uses for its own text.
-const List<Shadow> _miniHeartHalo = [
-  Shadow(color: Color(0xCC000000), blurRadius: 3),
-  Shadow(color: Color(0xCCFFFFFF), blurRadius: 6),
-];

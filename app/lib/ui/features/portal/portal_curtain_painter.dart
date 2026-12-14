@@ -1,8 +1,5 @@
-/// The curtain itself: two painted drape halves plus a scalloped valance,
-/// drawn as flat rects/paths — no gradients, no anti-aliasing tricks — per
-/// design-language.md's painted-pixel rule (see `pet_painter.dart` for the
-/// same idea over a 16×16 grid; a curtain has no fixed grid, so this paints
-/// its pleats as proportional bands instead).
+/// Two illustrated drape halves with proportional pleats and a scalloped
+/// valance. The drawing stays intentionally flat and quiet in dark mode.
 library;
 
 import 'dart:math' as math;
@@ -101,12 +98,10 @@ class PortalDrapePainter extends CustomPainter {
       );
     }
 
-    // Ink outline — the "painted, not photographic" edge every pixel
-    // widget in this app carries.
     final outline = Paint()
       ..color = ink
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
+      ..strokeWidth = 1;
     canvas.drawRect(Offset.zero & size, outline);
     canvas.drawLine(
       Offset(0, valanceHeight),

@@ -4,10 +4,10 @@ import '../../../../domain/models/mood.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/bevel_box.dart';
+import '../../../core/widgets/mood_badge.dart';
 import '../../../core/widgets/pixel_focus_border.dart';
 
-/// A grid of kaomoji mood tiles. Each tile is icon(kaomoji)+text — never
-/// color alone — per the accessibility floor.
+/// Grid of mood tiles with both an icon and a readable label.
 class MoodPicker extends StatelessWidget {
   const MoodPicker({
     super.key,
@@ -79,16 +79,15 @@ class _MoodTileState extends State<_MoodTile> {
               selected: widget.selected,
               label: widget.mood.label,
               child: BevelBox(
-                color: widget.selected ? tileColor : colors.surface,
+                color: widget.selected
+                    ? tileColor.withValues(alpha: 0.22)
+                    : colors.surface,
                 style: widget.selected ? BevelStyle.sunken : BevelStyle.raised,
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                 child: Row(
                   children: [
-                    Text(
-                      widget.mood.kaomoji,
-                      style: AppTextStyles.caption.copyWith(color: colors.ink),
-                    ),
-                    const SizedBox(width: 6),
+                    MoodBadge(mood: widget.mood, size: 18, showLabel: false),
+                    const SizedBox(width: 8),
                     Expanded(
                       child: Text(
                         widget.mood.label,

@@ -5,9 +5,8 @@ import '../../../data/services/desktop_window_service.dart';
 import '../strings/app_strings.dart';
 import 'win_glyph_button.dart';
 
-/// The ✦ pin in our title bar: keeps the companion window above everything
-/// else. Honest tooltip — on Wayland the compositor may take the request and
-/// do nothing with it (kb/platform-desktop.md).
+/// Keeps the companion window above other windows. On Wayland the
+/// compositor may ignore the request (kb/platform-desktop.md).
 class AlwaysOnTopPin extends StatelessWidget {
   const AlwaysOnTopPin({super.key, this.pinned, this.onToggle});
 
@@ -21,7 +20,7 @@ class AlwaysOnTopPin extends StatelessWidget {
     return ValueListenableBuilder<bool>(
       valueListenable: pinned ?? service.alwaysOnTop,
       builder: (context, isPinned, _) => WinGlyphButton(
-        glyph: '✦',
+        icon: isPinned ? Icons.push_pin : Icons.push_pin_outlined,
         tooltip: isPinned
             ? AppStrings.alwaysOnTopOnTooltip
             : AppStrings.alwaysOnTopOffTooltip,

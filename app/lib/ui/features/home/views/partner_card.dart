@@ -16,15 +16,17 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/time_ago.dart';
 import '../../../core/widgets/battery_glyph.dart';
+import '../../../core/widgets/ambient_line_text.dart';
 import '../../../core/widgets/bevel_box.dart';
 import '../../../core/widgets/pixel_button.dart';
 import '../../../core/widgets/pixel_heart.dart';
+import '../../../core/widgets/mood_badge.dart';
 import '../../../core/widgets/retro_window.dart';
 import '../../art/art_scene_view.dart';
 import '../../pings/ping_button.dart';
 import 'device_indicator.dart';
 
-/// The signature partner window: mood kaomoji, note, "updated X ago", the
+/// The signature partner window: mood badge, note, "updated X ago", the
 /// device-source indicator glyphs, and (kb/platform-desktop.md's
 /// "Telemetry contract") the ambient line + battery glyph.
 class PartnerCard extends StatefulWidget {
@@ -59,7 +61,7 @@ class PartnerCard extends StatefulWidget {
 
   /// The partner's composited paper-doll scene (ADR-13), already resolved
   /// for their current mood + ambient state by [resolveArtScene]. Empty —
-  /// the default — keeps the kaomoji, which is the honest fallback for a
+  /// the default — keeps the mood badge, which is the honest fallback for a
   /// couple who hasn't drawn anything (or a state nothing was drawn for).
   final List<ArtLayer> artScene;
 
@@ -168,7 +170,7 @@ class _PartnerCardState extends State<PartnerCard> {
                 child: widget.artScene.isNotEmpty
                     // Left-aligned so the glyph row (battery, devices,
                     // doodle) keeps its place: the art replaces the
-                    // kaomoji in the same corner rather than re-laying
+                    // mood badge in the same corner rather than re-laying
                     // out the card's header.
                     ? Align(
                         alignment: Alignment.centerLeft,
@@ -177,11 +179,10 @@ class _PartnerCardState extends State<PartnerCard> {
                           size: _artPortraitSize,
                         ),
                       )
-                    : Text(
-                        mood?.kaomoji ?? '(. .)',
-                        style: AppTextStyles.kaomojiLarge.copyWith(
-                          color: mood?.colorOf(colors) ?? colors.ink,
-                        ),
+                    : MoodBadge(
+                        mood: mood,
+                        size: 34,
+                        textStyle: AppTextStyles.heading,
                       ),
               ),
               if (batteryInfo.kind != BatteryGlyphKind.none) ...[
@@ -246,10 +247,8 @@ class _PartnerCardState extends State<PartnerCard> {
           ],
           if (line != null) ...[
             const SizedBox(height: 6),
-            Text(
-              line.text,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
+            AmbientLineText(
+              line: line,
               style: AppTextStyles.body2.copyWith(
                 color: line.kind == AmbientLineKind.nowPlaying
                     ? colors.accent2
@@ -310,7 +309,7 @@ class _PartnerCardState extends State<PartnerCard> {
           const SizedBox(height: 10),
           Text(
             status != null ? timeAgo(status.updated) : '',
-            style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+            style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
           ),
         ],
       ),
@@ -319,7 +318,7 @@ class _PartnerCardState extends State<PartnerCard> {
 }
 
 /// Small always-available header button that opens the doodle canvas —
-/// styled like [RetroWindow]'s decorative title-bar glyphs but functional.
+/// styled like the shared title-bar controls.
 class _DoodleAffordance extends StatelessWidget {
   const _DoodleAffordance({required this.onTap});
 
@@ -386,7 +385,7 @@ class _PartnerDoodle extends StatelessWidget {
             children: [
               Text(
                 AppStrings.fromThemCaption(relativeTime(doodle.created)),
-                style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+                style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
               ),
               if (onDrawBack != null) ...[
                 const SizedBox(height: 8),

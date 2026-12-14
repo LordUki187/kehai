@@ -211,7 +211,7 @@ class _ThumbKissWindowState extends State<ThumbKissWindow>
               Text(
                 AppStrings.thumbKissLatencyHint,
                 textAlign: TextAlign.center,
-                style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+                style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
               ),
             ],
           );

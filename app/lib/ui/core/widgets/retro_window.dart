@@ -4,10 +4,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import 'win_glyph_button.dart';
 
-/// The signature Win95-parody window frame used for every card/dialog in
-/// the app (design-language.md: "Windows-9x-parody frames: every
-/// card/dialog is a window"). Title bar in chrome pink with decorative
-/// pixel ♥ close / ★ min buttons, 2px raised bevel border, sharp corners.
+/// Shared rounded card with an optional title and functional window actions.
 class RetroWindow extends StatelessWidget {
   const RetroWindow({
     super.key,
@@ -21,8 +18,6 @@ class RetroWindow extends StatelessWidget {
 
   final String title;
   final Widget child;
-
-  /// Decorative for v1 — pass a callback to make close/min functional.
   final VoidCallback? onClose;
   final VoidCallback? onMinimize;
   final EdgeInsetsGeometry padding;
@@ -31,21 +26,33 @@ class RetroWindow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
+    const radius = BorderRadius.all(Radius.circular(16));
 
     return Container(
       width: width,
       constraints: const BoxConstraints(minWidth: 0),
       decoration: BoxDecoration(
-        border: Border.all(color: colors.ink, width: 2),
+        border: Border.all(color: colors.border),
+        borderRadius: radius,
         color: colors.surface,
-      ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          _TitleBar(title: title, onClose: onClose, onMinimize: onMinimize),
-          Padding(padding: padding, child: child),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.2),
+            blurRadius: 16,
+            offset: const Offset(0, 4),
+          ),
         ],
+      ),
+      child: ClipRRect(
+        borderRadius: radius,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _TitleBar(title: title, onClose: onClose, onMinimize: onMinimize),
+            Padding(padding: padding, child: child),
+          ],
+        ),
       ),
     );
   }
@@ -62,8 +69,11 @@ class _TitleBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     return Container(
-      color: colors.chrome,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: colors.chrome,
+        border: Border(bottom: BorderSide(color: colors.border)),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: Row(
         children: [
           Expanded(
@@ -73,18 +83,22 @@ class _TitleBar extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
             ),
           ),
-          const SizedBox(width: 8),
-          WinGlyphButton(
-            glyph: '★',
-            tooltip: onMinimize == null ? 'minimize (decorative)' : 'minimize',
-            onTap: onMinimize,
-          ),
-          const SizedBox(width: 6),
-          WinGlyphButton(
-            glyph: '♥\uFE0E',
-            tooltip: onClose == null ? 'close (decorative)' : 'close',
-            onTap: onClose,
-          ),
+          if (onMinimize != null) ...[
+            const SizedBox(width: 8),
+            WinGlyphButton(
+              icon: Icons.remove_rounded,
+              tooltip: 'minimize',
+              onTap: onMinimize,
+            ),
+          ],
+          if (onClose != null) ...[
+            const SizedBox(width: 6),
+            WinGlyphButton(
+              icon: Icons.close_rounded,
+              tooltip: 'close',
+              onTap: onClose,
+            ),
+          ],
         ],
       ),
     );

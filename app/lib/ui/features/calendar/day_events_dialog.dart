@@ -107,7 +107,7 @@ class _DayEventsDialogContent extends StatelessWidget {
                 child: PixelButton(
                   key: const Key('day-event-add'),
                   primary: true,
-                  icon: Icons.favorite,
+                  icon: Icons.add,
                   label: AppStrings.calendarAddEvent,
                   onPressed: () => _openNew(context),
                 ),

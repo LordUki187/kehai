@@ -84,7 +84,7 @@ void main() {
       final resolvedPrefs = prefs ?? await fakePrefs();
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(
             body: HomeBody(
               sections: stubSections(),
@@ -188,7 +188,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(
             body: HomeBody(
               sections: stubSections(),
@@ -327,7 +327,7 @@ void main() {
         addTearDown(tester.view.reset);
         await tester.pumpWidget(
           MaterialApp(
-            theme: AppTheme.light(),
+            theme: AppTheme.dark(),
             home: Scaffold(
               body: HomeBody(
                 sections: stubSections(taps: taps),

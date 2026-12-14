@@ -28,7 +28,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
+        theme: AppTheme.dark(),
         home: Scaffold(
           body: PartnerCard(
             partnerName: 'mati',
@@ -58,7 +58,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(
             body: PartnerCard(
               partnerName: 'mati',
@@ -93,7 +93,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(
             body: PartnerCard(
               partnerName: 'mati',
@@ -119,7 +119,7 @@ void main() {
       Ping? receivedPing,
     }) => tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
+        theme: AppTheme.dark(),
         home: Scaffold(
           body: SingleChildScrollView(
             child: PartnerCard(
@@ -186,7 +186,7 @@ void main() {
     Future<void> pumpVitals(WidgetTester tester, List<DeviceStatus> devices) =>
         tester.pumpWidget(
           MaterialApp(
-            theme: AppTheme.light(),
+            theme: AppTheme.dark(),
             home: Scaffold(
               body: PartnerCard(
                 partnerName: 'mati',

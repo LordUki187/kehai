@@ -87,7 +87,7 @@ class NotificationRequest {
 ///    walk away from the desk.)
 ///
 /// Everything else is copy. Voice per kb/design-language.md: warm, plain,
-/// sentence case, kaomoji doing the emotional work.
+/// sentence case, plain text doing the emotional work.
 NotificationRequest? decideNotification({
   required KehaiEvent event,
   required String myUserId,

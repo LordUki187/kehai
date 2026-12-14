@@ -152,7 +152,7 @@ class _SendInstantDialogContentState extends State<_SendInstantDialogContent> {
                         child: Icon(
                           Icons.photo_camera_outlined,
                           size: 48,
-                          color: colors.chromeAlt,
+                          color: colors.mutedInk,
                         ),
                       )
                     : Image.memory(

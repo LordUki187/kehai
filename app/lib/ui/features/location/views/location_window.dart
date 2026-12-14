@@ -150,13 +150,13 @@ class _EmptyMap extends StatelessWidget {
             Text(
               AppStrings.locationEmpty,
               key: const Key('location-empty'),
-              style: AppTextStyles.kaomojiMedium.copyWith(color: colors.ink),
+              style: AppTextStyles.symbolMedium.copyWith(color: colors.ink),
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 8),
             Text(
               AppStrings.locationEmptyHint,
-              style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+              style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
               textAlign: TextAlign.center,
             ),
           ],

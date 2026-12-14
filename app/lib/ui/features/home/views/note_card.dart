@@ -18,6 +18,7 @@ class NoteCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final fill = note.color.colorOf(colors);
+    final foreground = fill.computeLuminance() > 0.35 ? colors.bg : colors.ink;
     final title = note.title.isEmpty ? AppStrings.untitledNote : note.title;
 
     return GestureDetector(
@@ -36,11 +37,10 @@ class NoteCard extends StatelessWidget {
                 Row(
                   children: [
                     if (note.pinned) ...[
-                      Text(
-                        '✦',
-                        style: AppTextStyles.caption.copyWith(
-                          color: colors.ink,
-                        ),
+                      Icon(
+                        Icons.push_pin_outlined,
+                        size: 14,
+                        color: foreground,
                       ),
                       const SizedBox(width: 4),
                     ],
@@ -48,7 +48,7 @@ class NoteCard extends StatelessWidget {
                       child: Text(
                         title,
                         style: AppTextStyles.body2.copyWith(
-                          color: colors.ink,
+                          color: foreground,
                           fontWeight: FontWeight.bold,
                         ),
                         maxLines: 1,
@@ -61,7 +61,7 @@ class NoteCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     note.body,
-                    style: AppTextStyles.caption.copyWith(color: colors.ink),
+                    style: AppTextStyles.caption.copyWith(color: foreground),
                     maxLines: 5,
                     overflow: TextOverflow.ellipsis,
                   ),

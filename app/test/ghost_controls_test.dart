@@ -7,11 +7,7 @@ import 'package:couples_app/ui/core/theme/app_theme.dart';
 import 'package:couples_app/ui/core/widgets/pixel_button.dart';
 import 'package:couples_app/ui/features/location/views/ghost_controls.dart';
 
-import 'support/pixel_fonts.dart';
-
 void main() {
-  setUpAll(loadPixelFonts);
-
   final now = DateTime(2026, 8, 23, 14, 30);
   final chosen = <Object?>[];
 
@@ -29,7 +25,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
+        theme: AppTheme.dark(),
         home: Scaffold(
           body: Padding(
             padding: const EdgeInsets.all(8),
@@ -48,9 +44,8 @@ void main() {
   bool enabled(WidgetTester tester, String key) =>
       tester.widget<PixelButton>(find.byKey(Key(key))).onPressed != null;
 
-  String label(WidgetTester tester) => tester
-      .widget<Text>(find.byKey(const Key('ghost-state-label')))
-      .data!;
+  String label(WidgetTester tester) =>
+      tester.widget<Text>(find.byKey(const Key('ghost-state-label'))).data!;
 
   testWidgets('sharing: says so, and "sharing on" has nothing to do', (
     tester,
@@ -66,10 +61,7 @@ void main() {
   });
 
   testWidgets('a timed pause spells out when it lifts', (tester) async {
-    await pumpControls(
-      tester,
-      GhostState.until(DateTime(2026, 8, 23, 15, 30)),
-    );
+    await pumpControls(tester, GhostState.until(DateTime(2026, 8, 23, 15, 30)));
 
     expect(label(tester), AppStrings.ghostRowPausedUntil('15:30'));
     expect(enabled(tester, 'ghost-resume'), isTrue);
@@ -153,11 +145,7 @@ void main() {
   ) async {
     // 360 wide is DesktopWindowService.minimumSize — the tightest the
     // companion pane goes.
-    await pumpControls(
-      tester,
-      GhostState.off,
-      size: const Size(360, 480),
-    );
+    await pumpControls(tester, GhostState.off, size: const Size(360, 480));
 
     expect(tester.takeException(), isNull);
     expect(find.byKey(const Key('ghost-1h')), findsOneWidget);

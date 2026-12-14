@@ -66,7 +66,7 @@ class _AddMenuContent extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           PixelButton(
-            icon: Icons.favorite_border,
+            icon: Icons.add,
             label: AppStrings.boardAddSticker,
             onPressed: () {
               Navigator.of(context).pop();
@@ -160,7 +160,9 @@ class _BoardNoteSheetState extends State<_BoardNoteSheet> {
             minLines: 3,
             maxLines: 6,
             maxLength: 500,
-            decoration: const InputDecoration(hintText: AppStrings.noteBodyHint),
+            decoration: const InputDecoration(
+              hintText: AppStrings.noteBodyHint,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
@@ -184,7 +186,7 @@ class _BoardNoteSheetState extends State<_BoardNoteSheet> {
                       child: BevelBox(
                         color: c.colorOf(colors),
                         style: selected ? BevelStyle.sunken : BevelStyle.raised,
-                        thickness: selected ? 3 : 2,
+                        thickness: selected ? 2 : 1,
                         padding: const EdgeInsets.all(10),
                         child: const SizedBox(width: 16, height: 16),
                       ),
@@ -309,7 +311,7 @@ class _BoardPhotoSheetState extends State<_BoardPhotoSheet> {
                         child: Icon(
                           Icons.photo_camera_outlined,
                           size: 48,
-                          color: colors.chromeAlt,
+                          color: colors.mutedInk,
                         ),
                       )
                     : Image.memory(
@@ -386,7 +388,7 @@ class _BoardPhotoSheetState extends State<_BoardPhotoSheet> {
   }
 }
 
-/// The curated glyph/kaomoji grid — tap one to pin it.
+/// The curated sticker grid.
 class _BoardStickerSheet extends StatelessWidget {
   const _BoardStickerSheet({required this.viewModel});
 
@@ -420,7 +422,7 @@ class _BoardStickerSheet extends StatelessWidget {
                     child: Center(
                       child: Text(
                         sticker.glyph,
-                        style: AppTextStyles.kaomojiMedium.copyWith(
+                        style: AppTextStyles.symbolMedium.copyWith(
                           color: colors.ink,
                         ),
                         textAlign: TextAlign.center,

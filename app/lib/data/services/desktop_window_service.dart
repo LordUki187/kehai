@@ -58,10 +58,10 @@ class DesktopWindowService with WindowListener implements WindowModeEffects {
   ///
   /// [applyMini] doesn't call that check at all any more, though, and this
   /// stays hard-coded `false` on both platforms: user preference
-  /// (2026-08-24) is that the pastel mini card looks identical on Windows
+  /// (2026-08-24) is that the mini card looks identical on Windows
   /// and Linux, and Windows' own attempt already paints the system accent
   /// colour instead of clearing (user-verified 2026-08-23) — worse than the
-  /// opaque card it would replace. [MiniPartnerWindow]'s opaque pastel
+  /// opaque card it would replace. [MiniPartnerWindow]'s opaque dark
   /// fallback is what every mini card shows today; genuine transparency is
   /// one `await setMiniTransparency(true)` away in [applyMini] whenever
   /// that changes, not a rewrite — the capability probe stays fully wired.
@@ -133,7 +133,7 @@ class DesktopWindowService with WindowListener implements WindowModeEffects {
           minimumSize: minimumSize,
           title: AppStrings.appName,
           // We draw our own chrome (KehaiTitleBar) — the whole app is one
-          // Win95-parody window, so an OS title bar on top of ours would be
+          // Custom desktop window, so an OS title bar on top of ours would be
           // two frames deep.
           titleBarStyle: TitleBarStyle.hidden,
           windowButtonVisibility: false,
@@ -256,7 +256,7 @@ class DesktopWindowService with WindowListener implements WindowModeEffects {
     await windowManager.setAlwaysOnTop(true);
     await windowManager.setSkipTaskbar(true);
     await windowManager.show();
-    // User preference (2026-08-24): the pastel mini card should look
+    // User preference (2026-08-24): the mini card should look
     // identical on Windows and Linux, so genuine window transparency is
     // switched off everywhere for now — Linux joins the Windows exclusion
     // just above (system-accent blue instead of clearing). The capability
@@ -346,7 +346,8 @@ class DesktopWindowService with WindowListener implements WindowModeEffects {
     if (!isSupported || !windowMode.isMini) return;
     try {
       final base =
-          _prefs?.miniWindowPosition ?? (await windowManager.getBounds()).topLeft;
+          _prefs?.miniWindowPosition ??
+          (await windowManager.getBounds()).topLeft;
       oledCare.start(base);
     } catch (error) {
       debugPrint('oled care did not start: $error');
@@ -404,7 +405,7 @@ class DesktopWindowService with WindowListener implements WindowModeEffects {
 
   Future<void> close() => _guard(windowManager.close);
 
-  /// Double-clicking the title bar, the Win95 way.
+  /// Double-clicking the title bar to maximize or restore.
   Future<void> toggleMaximize() => _guard(() async {
     if (await windowManager.isMaximized()) {
       await windowManager.unmaximize();

@@ -35,8 +35,7 @@ class MyMoodWindow extends StatelessWidget {
   final Doodle? myDoodle;
   final VoidCallback? onDeleteDoodle;
 
-  /// Wired to the window's ♥ when this is shown inside the companion
-  /// drawer; null (decorative) everywhere else.
+  /// Optional close action for the desktop companion drawer.
   final VoidCallback? onClose;
 
   @override
@@ -107,7 +106,7 @@ class MyDoodleThumbnail extends StatelessWidget {
         Expanded(
           child: Text(
             AppStrings.youSentCaption(relativeTime(doodle.created)),
-            style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+            style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
           ),
         ),
         Tooltip(

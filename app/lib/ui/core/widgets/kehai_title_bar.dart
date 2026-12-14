@@ -12,17 +12,10 @@ import 'always_on_top_pin.dart';
 import 'pixel_button.dart';
 import 'win_glyph_button.dart';
 
-/// Our own window title bar, drawn in place of the OS one on desktop.
-///
-/// The whole app is one Win95-parody window (design-language.md), so the
-/// frame around it should be ours too: chrome-pink strip, pixel title, and
-/// real controls — ✦ pins on top, and both ★ and ♥ fold the panel back into
-/// the little always-there card. Neither one quits: Kehai lives in the tray,
-/// and "quit for real" is in the tray menu (see [WindowModeController]).
-/// Dragging the strip moves the window; double-clicking it
-/// maximizes/restores, like every title bar since 1995.
-///
-/// Desktop only — Android never sees this.
+/// Desktop title bar with pinning, sharing, minimize, and close controls.
+/// Both minimize and close fold the panel into the mini card; quitting lives
+/// in the tray menu. Dragging moves the window and double-clicking maximizes
+/// or restores it. Android uses the native platform chrome instead.
 class KehaiTitleBar extends StatelessWidget {
   const KehaiTitleBar({
     super.key,
@@ -41,7 +34,7 @@ class KehaiTitleBar extends StatelessWidget {
   final VoidCallback? onToggleMaximize;
   final VoidCallback? onDragStart;
 
-  /// The ✦ pin, or null to leave it out.
+  /// Optional always-on-top control.
   final Widget? pin;
 
   /// Whether to offer "log out" here. Defaults to "only once you're actually
@@ -56,8 +49,11 @@ class KehaiTitleBar extends StatelessWidget {
     final logOutVisible = showLogOut ?? (controller.stage == AppStage.home);
 
     return Container(
-      color: colors.chrome,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+      decoration: BoxDecoration(
+        color: colors.chrome,
+        border: Border(bottom: BorderSide(color: colors.border)),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       child: Row(
         children: [
           Expanded(
@@ -86,7 +82,7 @@ class KehaiTitleBar extends StatelessWidget {
           ],
           if (logOutVisible) ...[
             WinGlyphButton(
-              glyph: '✧',
+              icon: Icons.tune_rounded,
               tooltip: controller.shareFocusedApp
                   ? AppStrings.sharingSettingsTooltipOn
                   : AppStrings.sharingSettingsTooltipOff,
@@ -121,14 +117,14 @@ class KehaiTitleBar extends StatelessWidget {
           ],
           if (pin != null) ...[pin!, const SizedBox(width: 6)],
           WinGlyphButton(
-            glyph: '★',
+            icon: Icons.remove_rounded,
             tooltip: AppStrings.minimizeTooltip,
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
             onTap: onMinimize ?? service.windowMode.minimizeToMini,
           ),
           const SizedBox(width: 6),
           WinGlyphButton(
-            glyph: '♥\uFE0E',
+            icon: Icons.close_rounded,
             tooltip: AppStrings.closeWindowTooltip,
             padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
             onTap: onClose ?? service.windowMode.closeToMini,

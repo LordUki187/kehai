@@ -29,13 +29,15 @@ class AnniversaryChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final anniversary = this.anniversary;
+    final fill = anniversary != null ? colors.mint : colors.chrome;
+    final foreground = fill.computeLuminance() > 0.35 ? colors.bg : colors.ink;
 
     return GestureDetector(
       onTap: onTap,
       child: MouseRegion(
         cursor: SystemMouseCursors.click,
         child: BevelBox(
-          color: anniversary != null ? colors.mint : colors.chrome,
+          color: fill,
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           child: Row(
             children: [
@@ -47,17 +49,13 @@ class AnniversaryChip extends StatelessWidget {
                         )
                       : AppStrings.setAnniversary,
                   style: AppTextStyles.body2.copyWith(
-                    color: colors.ink,
+                    color: foreground,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
               ),
               if (anniversary != null)
-                Text(
-                  '✎', // ✎ pencil — small edit affordance, same glyph
-                  // vocabulary as RetroWindow's ★/♥ decorations.
-                  style: AppTextStyles.caption.copyWith(color: colors.ink),
-                ),
+                Icon(Icons.edit_outlined, size: 16, color: foreground),
             ],
           ),
         ),

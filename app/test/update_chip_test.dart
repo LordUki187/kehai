@@ -9,7 +9,7 @@ import 'package:couples_app/ui/core/widgets/offline_badge.dart';
 import 'package:couples_app/ui/core/widgets/update_chip.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
-  theme: AppTheme.light(),
+  theme: AppTheme.dark(),
   home: Scaffold(body: Center(child: child)),
 );
 
@@ -74,7 +74,7 @@ void main() {
         of: find.byKey(const Key('update-chip')),
         matching: find.byType(Container),
       );
-      expect(tester.widget<Container>(dot).color, AppColors.light.accent);
+      expect(tester.widget<Container>(dot).color, AppColors.dark.accent);
       // Same square, same size as the badge it shares a slot with.
       expect(tester.getSize(dot).width, OfflineBadge.dotSize);
       expect(tester.getSize(dot).height, OfflineBadge.dotSize);
@@ -91,7 +91,7 @@ void main() {
         of: find.byKey(const Key('update-chip')),
         matching: find.byType(Container),
       );
-      expect(tester.widget<Container>(dot).color, AppColors.light.warn);
+      expect(tester.widget<Container>(dot).color, AppColors.dark.warn);
     });
 
     testWidgets('tapping an offer starts the update', (tester) async {

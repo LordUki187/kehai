@@ -30,8 +30,8 @@ class PartnerNotificationContent {
 }
 
 /// Builds the ongoing notification's copy — the pocket-sized version of
-/// design-language.md's signature "partner window": partner name, mood
-/// kaomoji, their note, the ambient line, and the device-source
+/// the partner window: partner name, mood label, their note, the ambient
+/// line, and the device-source
 /// indicator.
 ///
 /// This is the *only* place those strings get composed. The Kotlin side
@@ -56,7 +56,7 @@ PartnerNotificationContent buildPartnerNotification({
   }
 
   final mood = status == null ? null : MoodCatalog.byId(status.moodId);
-  final title = mood == null ? partnerName : '$partnerName  ${mood.kaomoji}';
+  final title = mood == null ? partnerName : '$partnerName · ${mood.label}';
 
   final lines = <String>[];
 

@@ -53,7 +53,7 @@ class HomeViewModel extends ChangeNotifier with WidgetsBindingObserver {
 
   /// The couple's paper-doll art (ADR-13). Optional so every existing
   /// caller (and every existing test) keeps compiling unchanged: null
-  /// simply means no art is loaded and both portraits stay on the kaomoji.
+  /// simply means no art is loaded and both portraits stay on the mood badge.
   final ArtRepository? _artRepository;
 
   /// Android's "start the foreground service" hook (see
@@ -106,7 +106,7 @@ class HomeViewModel extends ChangeNotifier with WidgetsBindingObserver {
 
   /// The partner's composited status scene (ADR-13), resolved fresh from
   /// their current mood + ambient state. Empty means "no art fits right
-  /// now" — the portraits then show the mood kaomoji, which is always a
+  /// now" — the portraits then show the mood badge, which is always a
   /// complete answer rather than a placeholder.
   List<ArtLayer> get partnerArtScene => resolveArtScene(
     artLayers,
@@ -172,7 +172,7 @@ class HomeViewModel extends ChangeNotifier with WidgetsBindingObserver {
   /// the artist's machine appears in the other partner's window without a
   /// restart — the "draw it and watch it land" moment the feature exists
   /// for. Every failure here is silent by design: no art simply means the
-  /// kaomoji portrait, which is a perfectly good partner window.
+  /// mood badge portrait, which is a perfectly good partner window.
   Future<void> _initArt() async {
     final art = _artRepository;
     if (art == null) return;
@@ -181,7 +181,7 @@ class HomeViewModel extends ChangeNotifier with WidgetsBindingObserver {
       try {
         artLayers = await art.fetchAll(coupleId);
       } catch (_) {
-        // Server without migration 10 yet, or offline — keep the kaomoji.
+        // Server without migration 10 yet, or offline — keep the mood badge.
       }
     }
     _artUnsub = await art.subscribe((action, layer) {

@@ -71,7 +71,7 @@ void kehaiTaskCallback() {
 ///    in sync too — see [_applySharingPrefs].
 ///
 /// Note the deliberate asymmetry: this isolate *computes* every string
-/// (mood kaomoji, ambient-line precedence, device indicator) and Kotlin
+/// (mood label, ambient-line precedence, device indicator) and Kotlin
 /// only renders them, so `resolveAmbientLine` has exactly one
 /// implementation in the codebase.
 ///

@@ -108,7 +108,7 @@ class _SoundSettingsContentState extends State<SoundSettingsContent> {
                     AppStrings.soundsAmbientNote,
                     key: const Key('sounds-ambient-note'),
                     style: AppTextStyles.caption.copyWith(
-                      color: colors.chromeAlt,
+                      color: colors.mutedInk,
                     ),
                   ),
                   if (_viewModel.audible == false) ...[
@@ -126,7 +126,7 @@ class _SoundSettingsContentState extends State<SoundSettingsContent> {
                     Text(
                       AppStrings.soundsAndroidPreviewNote,
                       style: AppTextStyles.caption.copyWith(
-                        color: colors.chromeAlt,
+                        color: colors.mutedInk,
                       ),
                     ),
                   ],

@@ -5,7 +5,7 @@ import '../../../domain/models/ping.dart';
 /// inline in widgets) means swapping to real l10n (ARB files, per
 /// design-language.md "Polish + English localization from day one") later
 /// is a mechanical move, not a rewrite. Voice: warm, plain, sentence case,
-/// kaomoji accents, honest errors — see kb/design-language.md.
+/// quiet visual accents and honest errors.
 ///
 /// The two imports above are the only ones this file has, and both are
 /// enums it switches on to keep per-kind copy (ping kinds, notification
@@ -23,12 +23,11 @@ class AppStrings {
       "enter the address of your home server (or its Tailscale name). "
       "we'll just say hi first — nothing is sent until you log in.";
   static const serverUrlLabel = 'server address';
-  static const serverUrlHint =
-      'http://100.x.x.x:8090 or kehai.tail…ts.net';
+  static const serverUrlHint = 'http://100.x.x.x:8090 or kehai.tail…ts.net';
   static const testConnection = 'test connection';
-  static const connectionOk = "found it! (｡•̀ᴗ-)✧";
+  static const connectionOk = "found it!";
   static const connectionFailed =
-      "couldn't reach your server (・_・;) — check the address or Tailscale?";
+      "couldn't reach your server — check the address or Tailscale?";
   static const continueLabel = 'continue';
 
   // Onboarding — auth step
@@ -42,7 +41,7 @@ class AppStrings {
   static const registerButton = 'create account';
   static const switchToRegister = "new here? create an account";
   static const switchToLogin = 'already have an account? sign in';
-  static const authFailed = "hmm, that didn't work (￣ヘ￣) — check your details?";
+  static const authFailed = "hmm, that didn't work — check your details?";
 
   // Onboarding — couple step
   static const coupleStepTitle = 'start our couple';
@@ -56,26 +55,26 @@ class AppStrings {
   static const joinButton = 'join';
   static const inviteCodeLabel = 'invite code';
   static const inviteCodeExplainer =
-      'send this to your person so they can join ヾ(＾-＾)ノ';
+      'send this to your person so they can join';
   static const copyCode = 'copy';
-  static const codeCopied = 'copied! (｡♥\uFE0E‿♥\uFE0E｡)';
+  static const codeCopied = 'copied!';
   static const back = 'back';
   static const enterCodeLabel = 'their invite code';
   static const enterCodeHint = 'e.g. AB12CD';
   static const coupleFailed =
-      "that didn't go through (・_・;) — double check the code and try again?";
+      "that didn't go through — double check the code and try again?";
 
   // Home
   static const waitingTitle = 'waiting for your person';
   static const waitingBody =
       'send them your invite code and they can join any time.';
-  static const waitingKaomoji = '(づ￣ ³￣)づ';
   static const partnerCardTitleFallback = 'your person';
   static const updatedJustNow = 'updated just now';
   static const moodPickerTitle = 'how are you feeling?';
+  static const moodUnavailable = 'no mood yet';
   static const noteHint = 'add a little note… (optional)';
   static const saveNote = 'save';
-  static const noteSaved = 'saved (｡•̀ᴗ-)✧';
+  static const noteSaved = 'saved';
   static const onPhoneTooltip = 'on their phone';
   static const onDesktopTooltip = 'at their computer';
   static const onBothTooltip = 'on their phone and their computer';
@@ -101,7 +100,7 @@ class AppStrings {
   // One line for both shapes of "apply": desktop restarts itself into the
   // new bundle, android hands over to the system installer, and from where
   // the user is sitting those are the same moment.
-  static const updateApplying = 'installing… hold on ♡︎';
+  static const updateApplying = 'installing… hold on';
   static const updateFailed = 'update failed — tap to retry';
   static const updateChipTooltip = 'a newer Kehai is on GitHub';
 
@@ -110,8 +109,8 @@ class AppStrings {
   // phone" > "away" > nothing recent).
   static const ambientAtComputer = onDesktopTooltip;
   static const ambientOnPhone = onPhoneTooltip;
-  static const ambientAway = 'away (￣～￣;)';
-  static const ambientAsleep = 'probably asleep ( ᴗ˳ᴗ ) zzZ';
+  static const ambientAway = 'away';
+  static const ambientAsleep = 'probably asleep';
   static const batteryLowTooltip = 'battery low';
   static const chargingTooltip = 'charging';
 
@@ -140,11 +139,11 @@ class AppStrings {
   // Neither control ends the app: Kehai lives in the tray, so ★ and ♥ both
   // fold the window back into the little always-there card.
   static const minimizeTooltip = 'tuck us away ★';
-  static const closeWindowTooltip = 'back to the little window ♥\uFE0E';
+  static const closeWindowTooltip = 'back to the little window';
 
   // Desktop tray — the pixel heart that's always there.
   static const trayTooltip = 'Kehai — czuję, że tam jesteś';
-  static const trayOpen = 'open kehai ♡\uFE0E';
+  static const trayOpen = 'open kehai';
   static const trayMini = 'just the little one';
   static const trayAutostart = 'start with the computer';
   static const trayOledCare = 'oled care (nudge the little window)';
@@ -155,9 +154,9 @@ class AppStrings {
   static const trayCheckUpdates = 'check for updates';
 
   // The little window (mini state).
-  static const miniExpandTooltip = 'open the big window ♡\uFE0E';
+  static const miniExpandTooltip = 'open the big window';
   static const miniDragHint = 'drag me anywhere';
-  static const miniNobodyYet = 'nobody here yet (｡•ᴗ•｡)';
+  static const miniNobodyYet = 'nobody here yet';
 
   // Home — always-on-top pin. Honest about Wayland: we can ask, but the
   // compositor decides (see kb/platform-desktop.md).
@@ -171,7 +170,7 @@ class AppStrings {
   // Home — countdowns
   static const countdownsTitle = 'countdowns';
   static const countdownsEmpty =
-      "nothing counted down yet… add something to look forward to! (￣ω￣)";
+      "nothing counted down yet… add something to look forward to!";
   static const addCountdown = 'add';
   static const countdownToday = 'today!! ✧';
   static String countdownInDays(int days) =>
@@ -181,8 +180,8 @@ class AppStrings {
   static const countdownTitleLabel = 'what are we counting down to?';
   static const countdownTitleHint = 'e.g. "trip to kyoto"';
   static const countdownDateLabel = 'date';
-  static const countdownKaomojiLabel = 'kaomoji (optional)';
-  static const countdownKaomojiHint = 'e.g. ✈ or (๑˃ᴗ˂)ﻭ';
+  static const countdownKaomojiLabel = 'symbol (optional)';
+  static const countdownKaomojiHint = 'e.g. ✈';
   static const newCountdownTitle = 'new countdown';
   static const editCountdownTitle = 'edit countdown';
   static const saveCountdown = 'save';
@@ -190,8 +189,8 @@ class AppStrings {
 
   // Home — together / anniversary
   static String togetherDays(int days) =>
-      'together $days ${days == 1 ? 'day' : 'days'} ♡\uFE0E';
-  static const setAnniversary = 'set your day ♡\uFE0E';
+      'together $days ${days == 1 ? 'day' : 'days'}';
+  static const setAnniversary = 'set your day';
   static const anniversaryDialogTitle = 'your day together';
   static const anniversaryDialogBody = 'when did you two get together?';
   static const saveAnniversary = 'save';
@@ -199,7 +198,7 @@ class AppStrings {
 
   // Home — notes
   static const notesTitle = 'notes';
-  static const notesEmpty = "no notes yet… stick something up! (｡•ᴗ•｡)";
+  static const notesEmpty = "no notes yet… stick something up!";
   static const addNote = 'add';
   static const noteTitleLabel = 'title';
   static const noteTitleHint = 'optional title';
@@ -214,13 +213,13 @@ class AppStrings {
   static const untitledNote = 'untitled';
 
   // Home — doodles
-  static const doodleDialogTitle = 'draw something for them ♡\uFE0E';
+  static const doodleDialogTitle = 'draw something for them';
   static const doodleUndo = 'undo';
   static const doodleClear = 'clear';
   static const doodleSend = 'send';
   static const doodleSending = 'sending…';
-  static const doodleSent = 'sent! (｡•̀ᴗ-)♡\uFE0E';
-  static const doodleSendFailed = "couldn't send that (・_・;) — try again?";
+  static const doodleSent = 'sent!';
+  static const doodleSendFailed = "couldn't send that — try again?";
   static const sendDoodleTooltip = 'send a doodle ✎';
   static const drawBackButton = 'draw back ✎';
   static const deleteDoodleTooltip = 'delete this doodle';
@@ -234,7 +233,7 @@ class AppStrings {
   // says 'Location paused — partner can see it's paused'." Nothing here
   // guilts anyone for pausing, and nothing implies secret tracking.
   static const locationTitle = 'where we are';
-  static const locationEmpty = 'no location yet ( . .)';
+  static const locationEmpty = 'no location yet';
   static const locationEmptyHint =
       "once OwnTracks is pointed at your server, your dots show up here.";
   static const locationYou = 'you';
@@ -244,9 +243,9 @@ class AppStrings {
   /// Per-marker freshness chip: "you · 5m ago", "mati · just now".
   static String locationAsOf(String who, String relative) => '$who · $relative';
 
-  // Distance-apart (kb/contracts.md: "~X km apart ♡").
-  static String distanceApart(String km) => '~$km km apart ♡\uFE0E';
-  static const distanceTogether = 'right here together ♡\uFE0E';
+  // Distance-apart (kb/contracts.md: "~X km apart").
+  static String distanceApart(String km) => '~$km km apart';
+  static const distanceTogether = 'right here together';
 
   // Their pause, seen from my side — honest, never accusing.
   static String partnerGhostUntil(String name, String when) =>
@@ -255,7 +254,7 @@ class AppStrings {
       "$name's location is paused — until they turn it back on";
 
   // My own sharing switch.
-  static const ghostRowSharing = 'your location: sharing ♡\uFE0E';
+  static const ghostRowSharing = 'your location: sharing';
   static String ghostRowPausedUntil(String when) =>
       'your location: paused until $when';
   static const ghostRowPausedIndefinite =
@@ -273,8 +272,7 @@ class AppStrings {
   static const ghostPauseIndefiniteTooltip =
       'pause sharing until you turn it back on yourself';
   static const ghostResumeTooltip = 'share your location again';
-  static const ghostFailed =
-      "couldn't change that just now (・_・;) — try again?";
+  static const ghostFailed = "couldn't change that just now — try again?";
 
   // Tray button for the map section.
   static const trayInstants = 'photos';
@@ -290,10 +288,10 @@ class AppStrings {
       'the quiet always-there note showing how your person is doing. '
       'silent, and it stays put while Kehai is watching.';
   static const notificationStartingTitle = appName;
-  static const notificationStartingText = 'looking for your person… (｡•ᴗ•｡)';
+  static const notificationStartingText = 'looking for your person…';
   static const notificationWaitingTitle = 'waiting for your person';
   static const notificationWaitingText =
-      "we'll fill this in the moment they're around ♡\uFE0E";
+      "we'll fill this in the moment they're around";
   static const notificationDevicesPhone = 'phone';
   static const notificationDevicesDesktop = 'computer';
   static const notificationDevicesBoth = 'phone · computer';
@@ -338,12 +336,12 @@ class AppStrings {
   static const superpowerServiceBody =
       "runs the little background helper that sends your status and keeps "
       "their window fresh when Kehai isn't the app you're looking at.";
-  static const superpowerServiceRunning = 'running ♡\uFE0E';
+  static const superpowerServiceRunning = 'running';
   static const superpowerServiceStopped = 'off';
   static const superpowerServiceStart = 'start';
   static const superpowerServiceStop = 'stop';
   static const superpowersOpenSettingsFailed =
-      "couldn't find that settings screen (・_・;) — your phone may hide it.";
+      "couldn't find that settings screen — your phone may hide it.";
 
   static const superpowerUsageAccessTitle = 'share what app you\'re in';
   static const superpowerUsageAccessBody =
@@ -376,7 +374,7 @@ class AppStrings {
   static const superpowerLocationGrantWhileInUse = 'allow while using';
   static const superpowerLocationGrantAlways = 'allow all the time';
 
-  static const shareLocationTitle = 'share my location ♡';
+  static const shareLocationTitle = 'share my location';
   static const shareLocationBody =
       "puts a little dot for you on the couple map — the same "
       "\"/api/owntracks\" route the separate OwnTracks app already uses, so "
@@ -402,8 +400,8 @@ class AppStrings {
   static const sharingSettingsDone = 'done';
 
   // Generic
-  static const loading = 'one sec… (｡•ᴗ•｡)';
-  static const genericError = "something went sideways (；一_一) — try again?";
+  static const loading = 'one sec…';
+  static const genericError = 'something went sideways — try again?';
   static const retry = 'try again';
   static const cancel = 'cancel';
 
@@ -411,8 +409,7 @@ class AppStrings {
   // through the day). Not wired into the home tray/layout in this batch —
   // see the top-of-file note in ui/features/instants/instants_window.dart.
   static const instantsTitle = 'instants';
-  static const instantsEmpty =
-      "no instants yet — show them your day! (´｡• ᵕ •｡`)";
+  static const instantsEmpty = "no instants yet — show them your day!";
   static const sendInstant = 'send an instant';
   static const sendInstantTooltip = 'send an instant';
   static const sendInstantDialogTitle = 'send an instant';
@@ -423,10 +420,9 @@ class AppStrings {
   static const instantCaptionHint = 'add a caption… (optional)';
   static const instantSend = 'send';
   static const instantSending = 'sending…';
-  static const instantSent = 'sent! (｡•̀ᴗ-)♡\uFE0E';
-  static const instantSendFailed = "couldn't send that (・_・;) — try again?";
-  static const instantPickFailed =
-      "couldn't get that photo (・_・;) — try again?";
+  static const instantSent = 'sent!';
+  static const instantSendFailed = "couldn't send that — try again?";
+  static const instantPickFailed = "couldn't get that photo — try again?";
   static const deleteInstantTooltip = 'delete this instant';
   static const instantsLoadMore = 'load more';
 
@@ -441,8 +437,8 @@ class AppStrings {
   // expectations honestly, per design-language.md's "errors are honest and
   // gentle" voice rule — realtime lag here isn't a bug, so we say so.
   static const thumbKissTitle = 'thumb-kiss';
-  static const thumbKissHint = 'hold your thumb here… feel for them ♡';
-  static const thumbKissMetMessage = 'you found each other ♡';
+  static const thumbKissHint = 'hold your thumb here… feel for them';
+  static const thumbKissMetMessage = 'you found each other';
   static const thumbKissLatencyHint =
       "a little lag is normal — it's really them, just a beat behind";
 
@@ -455,15 +451,15 @@ class AppStrings {
   // top-of-file note in ui/features/pet/pet_window.dart.
   static const petTitle = 'our pet';
   static const petDefaultName = 'kehai-chan';
-  static const petAdopting = 'waking them up… (｡•ᴗ•｡)';
+  static const petAdopting = 'waking them up…';
   static const petUnavailable =
-      "your pet is napping somewhere we can't reach (・_・;) — try again in "
+      "your pet is napping somewhere we can't reach — try again in "
       "a bit?";
   static const petActionFailed =
-      "that didn't reach your server (・_・;) — they're fine, try again?";
+      "that didn't reach your server — they're fine, try again?";
 
   // Care buttons.
-  static const petFeed = 'feed ♡︎';
+  static const petFeed = 'feed';
   static const petPet = 'pet';
   static const petDress = 'dress ▾';
   static const petRename = 'rename';
@@ -475,14 +471,14 @@ class AppStrings {
   // Derived state lines (ui/features/pet/pet_state.dart): hunger from how
   // long since the last snack, cuddles from the last pet, plus a 23:00–07:00
   // nap. None of these is a failure state — there is no failure state.
-  static const petLineFullCozy = 'full and cosy ♡︎ (´｡• ᵕ •｡`)';
-  static const petLineFullCuddles = 'full ♡︎ — and up for a cuddle (｡･ω･｡)';
-  static const petLinePeckishCozy = 'peckish, but comfy (｡•ᴗ•｡)';
-  static const petLinePeckishCuddles = 'peckish, and cuddle-shaped (｡•ᴗ•｡)';
-  static const petLineHungryCozy = 'dreaming of snacks… (￣ω￣)';
-  static const petLineHungryCuddles = 'dreaming of snacks and cuddles… (￣ω￣)';
-  static const petLineSleepy = 'fast asleep (￣o￣) zzZ';
-  static const petLineSleepyHungry = 'dreaming of snacks… (￣o￣) zzZ';
+  static const petLineFullCozy = 'full and cosy';
+  static const petLineFullCuddles = 'full — and up for a cuddle';
+  static const petLinePeckishCozy = 'peckish, but comfy';
+  static const petLinePeckishCuddles = 'peckish, and cuddle-shaped';
+  static const petLineHungryCozy = 'dreaming of snacks…';
+  static const petLineHungryCuddles = 'dreaming of snacks and cuddles…';
+  static const petLineSleepy = 'fast asleep';
+  static const petLineSleepyHungry = 'dreaming of snacks…';
 
   // Dress-up dialog.
   static const petDressTitle = 'dress up';
@@ -511,16 +507,15 @@ class AppStrings {
   // is visible instead of the partner's card just... never saying anything.
   static const sharingPreviewOff = 'sharing is off — we never look';
   static const sharingPreviewNoReading =
-      "can't see the focused window on this desktop (・_・;)";
+      "can't see the focused window on this desktop";
   static const sharingPreviewNoReadingAndroid =
-      "can't see the focused app right now (・_・;)";
+      "can't see the focused app right now";
   static const sharingPreviewUnmapped =
       "this app isn't on the list — sharing nothing (turn on 'unknown apps' "
       "to share its name)";
   static String sharingPreviewSharing(String label) =>
       "right now they'd see: $label";
-  static const sharingPreviewGrantUsageAccess =
-      'grant usage access first (・_・;)';
+  static const sharingPreviewGrantUsageAccess = 'grant usage access first';
 
   // Home — daily question, blind reveal (kb/features.md: "both answer
   // blind, reveal together — ritual + conversation fuel"). Not wired into
@@ -529,7 +524,7 @@ class AppStrings {
   // no streaks, no "you missed a day" — a missed day is simply never
   // mentioned anywhere in this copy.
   static const questionsTitle = 'daily question';
-  static const questionsLoading = "finding today's question… (｡•ᴗ•｡)";
+  static const questionsLoading = "finding today's question…";
   static const questionsAnswerHint = 'type your answer…';
   static const questionsSubmit = 'seal it ✉';
   static const questionsUpdateAnswer = 'update your answer';
@@ -537,23 +532,22 @@ class AppStrings {
   static const questionsWaitingBody = '✉ waiting for them…';
   static const questionsYourAnswerLabel = 'you said';
   static const questionsPartnerAnswerLabel = 'they said';
-  static const questionsRevealedTitle = 'you both answered! ♡';
+  static const questionsRevealedTitle = 'you both answered!';
   static const questionsLoadFailed =
-      "couldn't find today's question (・_・;) — try again?";
-  static const questionsSubmitFailed = "that didn't send (・_・;) — try again?";
+      "couldn't find today's question — try again?";
+  static const questionsSubmitFailed = "that didn't send — try again?";
 
   // Home — shared board (kb/features.md "Shared board": a freeform
   // decorable pinboard both partners arrange together). Not wired into the
   // home tray/layout in this batch — see the top-of-file note in
   // ui/features/board/board_window.dart.
   static const boardTitle = 'our board';
-  static const boardEmpty =
-      "an empty board… let's fill it together (´｡• ᵕ •｡`)";
+  static const boardEmpty = "an empty board… let's fill it together";
   static const boardAdd = 'add';
   static const boardAddMenuTitle = 'add to the board';
   static const boardAddNote = 'note ✎';
   static const boardAddPhoto = 'photo ◉';
-  static const boardAddSticker = 'sticker ♥︎';
+  static const boardAddSticker = 'sticker';
   static const boardNoteDialogTitle = 'pin a note';
   static const boardPhotoDialogTitle = 'pin a photo';
   static const boardStickerDialogTitle = 'pick a sticker';
@@ -565,10 +559,10 @@ class AppStrings {
   // when". Not wired into the home tray/layout in this batch — see the
   // top-of-file note in ui/features/art/art_window.dart.
   static const artTitle = 'our art ✎';
-  static const artLoading = 'looking for your drawings… (｡•ᴗ•｡)';
+  static const artLoading = 'looking for your drawings…';
   static const artEmpty =
       "no drawings yet. draw them a little you, and they'll see it in "
-      "their window ♡\uFE0E";
+      "their window";
 
   // Slots — the artist's words for the paint order.
   static const artSlotBackground = 'background';
@@ -584,7 +578,7 @@ class AppStrings {
   static const artSlotEmpty = 'nothing here yet';
   static const artBaseMissing =
       "add one drawing to \"body\" and the scene switches on — until then "
-      "their window keeps the kaomoji (´｡• ᵕ •｡`)";
+      'their window keeps the mood badge';
 
   // Adding a layer.
   // Short, because it sits inline next to each slot's name; the dialog it
@@ -593,15 +587,15 @@ class AppStrings {
   static const artAddDialogTitle = 'add a drawing';
   static const artChooseFile = 'choose a PNG';
   static const artChangeFile = 'pick a different one';
-  static const artPickFailed = "couldn't open that file (・_・;) — try again?";
+  static const artPickFailed = "couldn't open that file — try again?";
   static const artNotPng =
       "that isn't a PNG. layers have to be see-through, and only PNG can "
       "be — a JPG would cover everything under it";
   static const artTooBig =
       'that file is over 2 MB — big for a drawing this small. try saving '
       'it again at 512×512?';
-  static const artEmptyFile = "that file came back empty (・_・;)";
-  static const artUploadFailed = "that didn't upload (・_・;) — try again?";
+  static const artEmptyFile = "that file came back empty";
+  static const artUploadFailed = "that didn't upload — try again?";
   static const artUploading = 'sending…';
   static String artNotSquareWarning(String size) =>
       "heads up: this one is $size, not square — it'll be squeezed to fit "
@@ -645,7 +639,7 @@ class AppStrings {
   static const artPreviewAmbientLabel = 'and they were…';
   static const artPreviewAmbientAny = 'nothing in particular';
   static const artPreviewNoScene =
-      "nothing fits this one yet — their window would show the kaomoji";
+      "nothing fits this one yet — their window would show the mood badge";
 
   // How-to, for the non-technical half of the couple.
   static const artHowToTitle = 'how the layers work';
@@ -659,7 +653,7 @@ class AppStrings {
       '"any time"), and the app picks the one that fits them right now — '
       'most specific wins, then whatever is highest in the list.\n\n'
       'Pixelorama is free and open source, runs in a browser, and exports '
-      'exactly these PNGs ♡\uFE0E';
+      'exactly these PNGs';
 
   // Home — calendar (Phase 4b, kb/decisions.md ADR-7 deviation: a
   // kehai-native `calendar_events` collection for v1 instead of CalDAV —
@@ -690,15 +684,15 @@ class AppStrings {
     calendarWeekdaySun,
   ];
 
-  // The upcoming strip under the grid: "in 3 days · dinner date ♡".
+  // The upcoming strip under the grid: "in 3 days · dinner date".
   static const calendarUpcomingEmpty =
-      "nothing coming up yet… plan a little something? (｡•ᴗ•｡)";
+      "nothing coming up yet… plan a little something?";
   static String calendarUpcomingRow(String dayLabel, String title) =>
-      '$dayLabel · $title ♡\uFE0E';
+      '$dayLabel · $title';
 
   // Tapping a day opens its event list.
   static const calendarDayEmpty =
-      "nothing planned this day yet… add something? ( ・ᴗ・ )";
+      "nothing planned this day yet… add something?";
   static const calendarAllDayChip = 'all day';
 
   // Add/edit dialog.
@@ -722,15 +716,15 @@ class AppStrings {
   // server/migrations/12_files.go). Not wired into the home tray/layout in
   // this batch — see the top-of-file note in ui/features/files/files_window.dart.
   static const filesTitle = 'our files';
-  static const filesEmpty = "a little shelf for the two of you (´｡• ᵕ •｡`)";
+  static const filesEmpty = "a little shelf for the two of you";
   static const filesUpload = 'add a file';
   static const filesUploading = 'sending…';
   static const filesLoadMore = 'more';
-  static const filesUploadFailed = "that didn't send (・_・;) — try again?";
+  static const filesUploadFailed = "that didn't send — try again?";
   static const filesTooBig =
       "that file's too big — kehai keeps shared files to 100MB or less";
-  static const filesPickFailed = "couldn't read that file (・_・;) — try again?";
-  static const filesOpenFailed = "couldn't open that file (・_・;) — try again?";
+  static const filesPickFailed = "couldn't read that file — try again?";
+  static const filesOpenFailed = "couldn't open that file — try again?";
   static const filesDeleteTooltip = 'remove this file';
   static const filesDeleteConfirmTitle = 'delete this file?';
   static String filesDeleteConfirmBody(String label) =>
@@ -748,22 +742,19 @@ class AppStrings {
 
   // --- the ping button ---
 
-  /// U+FE0E after every heart: the text presentation selector, which stops
-  /// Android substituting a colour emoji glyph for our pixel-ish one. Same
-  /// convention as the rest of this file.
-  static const pingButtonLabel = 'thinking of you ♡︎';
-  static const pingSentLabel = 'sent ♡︎';
+  static const pingButtonLabel = 'thinking of you';
+  static const pingSentLabel = 'sent';
   static const pingKindTooltip = 'send something else…';
   static const pingKindPickerTitle = 'send them…';
-  static const pingMiniTooltip = 'thinking of you ♡︎';
+  static const pingMiniTooltip = 'thinking of you';
 
   /// The quiet line on the partner card when one of theirs lands. Reads as
   /// a sentence per kind rather than "they sent <label>", which turns
   /// "thinking of you" into nonsense.
   static String pingReceivedLine(PingKind kind) => switch (kind) {
-    PingKind.thinking => "${kind.kaomoji}  they're thinking of you",
-    PingKind.kiss => '${kind.kaomoji}  they sent you a kiss',
-    PingKind.hug => '${kind.kaomoji}  they sent you a hug',
+    PingKind.thinking => "they're thinking of you",
+    PingKind.kiss => 'they sent you a kiss',
+    PingKind.hug => 'they sent you a hug',
   };
 
   // --- notification copy ---
@@ -780,12 +771,12 @@ class AppStrings {
   /// the click.
   static const notifyOpenAction = 'open kehai';
 
-  static String notifyPingTitle(String name) => '$name ♡︎';
+  static String notifyPingTitle(String name) => name;
 
   static String notifyPingBody(PingKind kind) => switch (kind) {
-    PingKind.thinking => 'thinking of you (´｡• ᵕ •｡`)',
-    PingKind.kiss => 'sent you a kiss (´ε｀ )♡︎',
-    PingKind.hug => 'sent you a hug (づ￣ ³￣)づ',
+    PingKind.thinking => 'thinking of you',
+    PingKind.kiss => 'sent you a kiss',
+    PingKind.hug => 'sent you a hug',
   };
 
   static String notifyDoodleTitle(String name) => '$name drew you something';
@@ -802,7 +793,7 @@ class AppStrings {
   /// One per event type so the user can mute (or re-sound) exactly one kind
   /// of interruption from the OS side, without touching the others.
   static String notifyChannelName(KehaiEventKind kind) => switch (kind) {
-    KehaiEventKind.ping => 'pings ♡︎',
+    KehaiEventKind.ping => 'pings',
     KehaiEventKind.doodle => 'doodles ✎',
     KehaiEventKind.instant => 'instants ◉',
     KehaiEventKind.reveal => 'daily question ✧',
@@ -841,11 +832,11 @@ class AppStrings {
   /// but a real notification — see [KehaiNotifier.preview].
   static const soundsAndroidPreviewNote =
       "on android a preview is a real notification — it pops up and tidies "
-      'itself away again ( ・ᴗ・ )';
+      'itself away again';
 
   /// Shown on desktop when no audio player could be found at all.
   static const soundsNoPlayerNote =
-      "couldn't find an audio player on this system (・_・;) — notifications "
+      "couldn't find an audio player on this system — notifications "
       'will still show up, just quietly';
 
   static const soundsPreviewTitle = 'kehai ♪';
@@ -859,22 +850,22 @@ class AppStrings {
   // rather than only in the source.
   static const soundsAmbientNote =
       "moods, music and where they are don't make a sound — they live in "
-      'their window, for whenever you look ♡︎';
+      'their window, for whenever you look';
 
   // --- smartwatch vitals (Health Connect steps + heart rate) ---
 
   /// Superpowers-screen row title + explainer. Vitals are the most intimate
   /// telemetry we carry, so the copy says exactly what leaves the phone.
-  static const vitalsRowTitle = 'share heartbeat & steps ♥︎';
+  static const vitalsRowTitle = 'share heartbeat & steps';
   static const vitalsRowBody =
       'lets them see your steps today and your latest heart rate from your '
       'watch (via health connect). only ever the newest reading — never '
       'history.';
   static const vitalsGrant = 'connect';
   static const vitalsNeedsHealthConnect =
-      'health connect isn\'t available on this phone (´•ω•`)';
+      'health connect isn\'t available on this phone';
   static const vitalsNoData =
-      'connected — waiting for your watch to sync something ♡︎';
+      'connected — waiting for your watch to sync something';
 
   /// Partner-card vitals line pieces. bpm only renders while the sample is
   /// fresh (see HeartRateSample.freshWindow).
@@ -896,7 +887,7 @@ class AppStrings {
   static const jarTitle = 'mood jar ⚱︎';
   static const jarEmpty =
       'the jar is empty so far — every mood you two set drops a little '
-      'bead in here (´｡• ᵕ •｡`)';
+      'bead in here';
   static const jarDayToday = 'today';
   static const jarDayYesterday = 'yesterday';
 
@@ -905,7 +896,7 @@ class AppStrings {
   static const petHistoryButton = 'story';
   static const petHistoryTitle = 'the story so far';
   static const petHistoryEmpty =
-      'nothing written yet — go say hi to the little one ヾ(＾-＾)ノ';
+      'nothing written yet — go say hi to the little one';
 
   // --- portal mode (Phase 7 — the window between your homes) ---
 
@@ -914,23 +905,22 @@ class AppStrings {
 
   /// Knock notification (KehaiEventKind.knock).
   static String notifyKnockTitle(String name) => '$name is at the window ⌂';
-  static const notifyKnockBody = 'knock knock — open the portal? ♡︎';
+  static const notifyKnockBody = 'knock knock — open the portal?';
 
   /// The curtain (idle) state. The camera line is a promise, and it's kept
   /// by the engine releasing the device — see PortalEngine's teardown doc.
   static const portalCurtainHint = 'the curtain is drawn — camera is off';
-  static const portalKnockButton = 'knock ⌂';
-  static const portalKnocking = 'knocking… hold on ♡︎';
+  static const portalKnockButton = 'knock';
+  static const portalKnocking = 'knocking… hold on';
   static const portalKnockedTitle = "someone's at the window ⌂";
   static const portalAccept = 'open the curtain';
   static const portalDecline = 'not right now';
   static const portalHangUp = 'draw the curtain';
   static const portalConnecting = 'opening the window…';
-  static const portalDarkWindow =
-      'their window is dark right now ( ᴗ˳ᴗ ) — try later?';
-  static const portalNoAnswer = "no answer — they'll see you knocked ♡︎";
+  static const portalDarkWindow = 'their window is dark right now — try later?';
+  static const portalNoAnswer = "no answer — they'll see you knocked";
   static const portalErrorGeneric =
-      "the window couldn't open (・_・;) — check the connection and try again";
+      "the window couldn't open — check the connection and try again";
 
   /// Quiet-hours auto-accept: the curtain opens by itself when they knock
   /// during hours you chose. Off by default like every opt-in.
@@ -955,16 +945,16 @@ class AppStrings {
   /// deep-link to Health Connect's own settings at the same time.
   static const vitalsGrantFallback =
       "couldn't open the permission sheet — allow kehai's steps & heart "
-      'rate in health connect, then come back ♡︎';
+      'rate in health connect, then come back';
 
   /// Shown when the deep-link itself has nowhere to go.
   static const vitalsSettingsUnavailable =
-      "couldn't find health connect's settings on this phone (´•ω•`)";
+      "couldn't find health connect's settings on this phone";
 
   /// The degraded-but-working state: reads granted, background reads not.
   static const vitalsForegroundOnly =
       'updates only while kehai is open — allow background access in health '
-      'connect to keep it flowing ♡︎';
+      'connect to keep it flowing';
 
   /// Button on the two rows above.
   static const vitalsOpenSettings = 'open health connect ⚙︎';

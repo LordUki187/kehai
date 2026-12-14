@@ -6,16 +6,12 @@ import 'package:couples_app/ui/core/strings/app_strings.dart';
 import 'package:couples_app/ui/core/theme/app_theme.dart';
 import 'package:couples_app/ui/features/location/views/location_window.dart';
 
-import 'support/pixel_fonts.dart';
-
 /// Everything here runs with no [LocationPoint]s, so the window shows its
 /// empty state instead of a live [CoupleMap] — no tile fetches in tests.
 /// The distance line is passed in already formatted (see
 /// location_math_test.dart for the rule that produces it), so all of this
 /// window's own copy is still exercised.
 void main() {
-  setUpAll(loadPixelFonts);
-
   final now = DateTime(2026, 8, 23, 14, 30);
 
   Future<void> pumpWindow(
@@ -32,7 +28,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
+        theme: AppTheme.dark(),
         home: Scaffold(
           body: SingleChildScrollView(
             child: LocationWindow(

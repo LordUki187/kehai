@@ -9,8 +9,6 @@ import 'package:couples_app/ui/features/home/views/mini_partner_window.dart';
 import 'package:couples_app/ui/features/home/views/partner_card.dart';
 import 'package:couples_app/ui/core/theme/app_theme.dart';
 
-import 'support/pixel_fonts.dart';
-
 ArtLayer _layer(String id, ArtSlot slot) => ArtLayer(
   id: id,
   coupleId: 'couple1',
@@ -28,14 +26,12 @@ PartnerStatus _status(String moodId) => PartnerStatus(
 );
 
 void main() {
-  setUpAll(loadPixelFonts);
-
   group('PartnerPortrait', () {
-    testWidgets('with no scene it is the mood kaomoji — the fallback is a '
+    testWidgets('with no scene it is the mood badge — the fallback is a '
         'complete answer, not a placeholder', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(
             body: SizedBox(
               width: 200,
@@ -46,7 +42,7 @@ void main() {
         ),
       );
 
-      expect(find.text(MoodCatalog.byId('sleepy').kaomoji), findsOneWidget);
+      expect(find.byIcon(MoodCatalog.byId('sleepy').icon), findsOneWidget);
       expect(find.byType(ArtSceneView), findsNothing);
     });
 
@@ -60,7 +56,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(
             body: SizedBox(
               width: 200,
@@ -84,8 +80,8 @@ void main() {
       for (final image in images) {
         expect(image.filterQuality, FilterQuality.none);
       }
-      // The art replaces the kaomoji rather than sitting next to it.
-      expect(find.text(MoodCatalog.byId('sleepy').kaomoji), findsNothing);
+      // The art replaces the mood badge rather than sitting next to it.
+      expect(find.byIcon(MoodCatalog.byId('sleepy').icon), findsNothing);
     });
 
     testWidgets('the canvas is square even in a non-square slot', (
@@ -93,7 +89,7 @@ void main() {
     ) async {
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(
             body: SizedBox(
               width: 300,
@@ -120,7 +116,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(
             body: MiniPartnerWindow(
               partnerName: 'mati',
@@ -138,15 +134,15 @@ void main() {
       await pumpMini(tester, [_layer('body', ArtSlot.base)]);
 
       expect(find.byType(ArtSceneView), findsOneWidget);
-      expect(find.text(MoodCatalog.byId('happy').kaomoji), findsNothing);
+      expect(find.byIcon(MoodCatalog.byId('happy').icon), findsNothing);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('keeps the kaomoji when no scene resolves', (tester) async {
+    testWidgets('keeps the mood badge when no scene resolves', (tester) async {
       await pumpMini(tester, const []);
 
       expect(find.byType(ArtSceneView), findsNothing);
-      expect(find.text(MoodCatalog.byId('happy').kaomoji), findsOneWidget);
+      expect(find.byIcon(MoodCatalog.byId('happy').icon), findsOneWidget);
     });
   });
 
@@ -157,7 +153,7 @@ void main() {
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
         MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(
             body: SingleChildScrollView(
               child: PartnerCard(
@@ -190,17 +186,17 @@ void main() {
         ),
         findsNWidgets(2),
       );
-      expect(find.text(MoodCatalog.byId('cozy').kaomoji), findsNothing);
+      expect(find.byIcon(MoodCatalog.byId('cozy').icon), findsNothing);
       // The rest of the card is untouched — mood label, devices, etc.
       expect(find.text(MoodCatalog.byId('cozy').label), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
 
-    testWidgets('falls back to the kaomoji with no art', (tester) async {
+    testWidgets('falls back to the mood badge with no art', (tester) async {
       await pumpCard(tester, const []);
 
       expect(find.byType(ArtSceneView), findsNothing);
-      expect(find.text(MoodCatalog.byId('cozy').kaomoji), findsOneWidget);
+      expect(find.byIcon(MoodCatalog.byId('cozy').icon), findsOneWidget);
     });
   });
 }

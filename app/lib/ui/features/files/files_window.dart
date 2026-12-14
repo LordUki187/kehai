@@ -32,8 +32,7 @@ class FilesWindow extends StatelessWidget {
 
   final FilesViewModel viewModel;
 
-  /// Makes the window's ♥ functional when it's shown inside the desktop
-  /// companion drawer; decorative (null) in the other layouts.
+  /// Optional close action for the desktop companion drawer.
   final VoidCallback? onClose;
 
   @override

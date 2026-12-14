@@ -46,7 +46,7 @@ MoodEntry _entry(
 Future<void> _pump(WidgetTester tester, MoodJarViewModel viewModel) {
   return tester.pumpWidget(
     MaterialApp(
-      theme: AppTheme.light(),
+      theme: AppTheme.dark(),
       home: Scaffold(
         body: SingleChildScrollView(
           child: SizedBox(
@@ -122,7 +122,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     final painter = _jarCustomPaint(tester).painter as JarPainter;
-    expect(painter.beadColors.single, AppColors.light.ink);
+    expect(painter.beadColors.single, AppColors.dark.ink);
     // The row also shows the raw mood id as its label, rather than hiding
     // the entry.
     expect(find.textContaining('from_2099'), findsOneWidget);
@@ -154,7 +154,7 @@ void main() {
     expect(find.text(AppStrings.jarEmpty), findsNothing);
   });
 
-  testWidgets('a row shows the mood kaomoji, label, note and "you"/"partner"', (
+  testWidgets('a row shows the mood icon, label, note and "you"/"partner"', (
     tester,
   ) async {
     final viewModel = _viewModel()
@@ -201,7 +201,7 @@ void main() {
     await _pump(tester, viewModel);
 
     final painter = _jarCustomPaint(tester).painter as JarPainter;
-    expect(painter.beadColors.first, AppColors.light.mint); // happy, first
-    expect(painter.beadColors.last, AppColors.light.sky); // sad, on top
+    expect(painter.beadColors.first, AppColors.dark.mint); // happy, first
+    expect(painter.beadColors.last, AppColors.dark.sky); // sad, on top
   });
 }

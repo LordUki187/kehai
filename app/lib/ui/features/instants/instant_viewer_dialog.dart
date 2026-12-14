@@ -81,7 +81,7 @@ class _InstantViewerContent extends StatelessWidget {
                     child: Center(
                       child: Icon(
                         Icons.broken_image_outlined,
-                        color: colors.chromeAlt,
+                        color: colors.mutedInk,
                       ),
                     ),
                   ),

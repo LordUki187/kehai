@@ -12,6 +12,8 @@ import '../../../core/strings/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/marquee_text.dart';
+import '../../../core/widgets/ambient_line_text.dart';
+import '../../../core/widgets/mood_badge.dart';
 import '../../../core/widgets/pixel_heart.dart';
 import '../../art/art_scene_view.dart';
 import '../../pings/ping_button.dart';
@@ -59,7 +61,7 @@ class MiniPartnerWindow extends StatefulWidget {
   /// The partner's composited paper-doll scene, already resolved for their
   /// current mood + ambient state ([resolveArtScene]). Empty — the default
   /// — means the couple has no art that fits right now, and the portrait
-  /// keeps its kaomoji.
+  /// keeps its mood badge.
   final List<ArtLayer> artScene;
 
   /// Clicking the card opens the full panel.
@@ -112,16 +114,18 @@ class _MiniPartnerWindowState extends State<MiniPartnerWindow> {
 
     final card = Container(
       decoration: BoxDecoration(
-        // A genuinely see-through window shows the desktop straight
-        // through, so the fill drops out entirely — only the ink border
-        // (and the pixel-stepped clip below) draw the card's silhouette.
-        // Where we're not transparent, the pastel fill is what makes this
-        // read as a card at all.
         color: transparent ? null : colors.surface,
-        border: Border.all(
-          color: _hovered ? colors.accent : colors.ink,
-          width: 2,
-        ),
+        border: Border.all(color: _hovered ? colors.accent : colors.border),
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: transparent
+            ? null
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.24),
+                  blurRadius: 12,
+                  offset: const Offset(0, 4),
+                ),
+              ],
       ),
       padding: const EdgeInsets.fromLTRB(10, 6, 10, 8),
       child: Column(
@@ -137,7 +141,7 @@ class _MiniPartnerWindowState extends State<MiniPartnerWindow> {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: legible(
-                    AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+                    AppTextStyles.caption.copyWith(color: colors.mutedInk),
                   ),
                 ),
               ),
@@ -160,9 +164,7 @@ class _MiniPartnerWindowState extends State<MiniPartnerWindow> {
                     Text(
                       AppStrings.vitalsBpm(vitals.bpm!),
                       style: legible(
-                        AppTextStyles.caption.copyWith(
-                          color: colors.accent2,
-                        ),
+                        AppTextStyles.caption.copyWith(color: colors.accent2),
                       ),
                     ),
                   ],
@@ -195,8 +197,9 @@ class _MiniPartnerWindowState extends State<MiniPartnerWindow> {
                     ),
                   )
                 : line != null
-                ? MarqueeText(
-                    text: line.text,
+                ? AmbientLineText(
+                    line: line,
+                    marquee: true,
                     style: legible(
                       AppTextStyles.caption.copyWith(
                         color: line.kind == AmbientLineKind.nowPlaying
@@ -209,11 +212,12 @@ class _MiniPartnerWindowState extends State<MiniPartnerWindow> {
                     ),
                   )
                 : Text(
+                    key: const Key('mini-mood-line'),
                     mood?.label ?? AppStrings.miniNobodyYet,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: legible(
-                      AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+                      AppTextStyles.caption.copyWith(color: colors.mutedInk),
                     ),
                   ),
           ),
@@ -238,24 +242,20 @@ class _MiniPartnerWindowState extends State<MiniPartnerWindow> {
             child: Stack(
               children: [
                 Positioned.fill(
-                  child: widget.transparentCorners
-                      ? ClipPath(
-                          clipper: const _PixelCornerClipper(),
-                          child: card,
-                        )
-                      : card,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: card,
+                  ),
                 ),
                 // The click affordance: a corner arrow that lights up under
                 // the pointer rather than a button competing with the art.
                 Positioned(
                   right: 4,
                   bottom: 2,
-                  child: Text(
-                    '⤢',
-                    style: AppTextStyles.caption.copyWith(
-                      color: _hovered ? colors.accent : colors.chrome,
-                      height: 1,
-                    ),
+                  child: Icon(
+                    Icons.open_in_full_rounded,
+                    size: 12,
+                    color: _hovered ? colors.accent : colors.mutedInk,
                   ),
                 ),
               ],
@@ -267,43 +267,9 @@ class _MiniPartnerWindowState extends State<MiniPartnerWindow> {
   }
 }
 
-/// Knocks a 2px step out of each corner, so the card reads as a rounded
-/// *pixel* shape rather than a chamfered vector one. Only used where the
-/// window behind is genuinely transparent — otherwise the steps would just
-/// expose the window's own background colour.
-class _PixelCornerClipper extends CustomClipper<Path> {
-  const _PixelCornerClipper();
-
-  /// One pixel step, at the 2px scale the rest of our chrome uses.
-  static const double step = 2;
-
-  @override
-  Path getClip(Size size) {
-    final w = size.width;
-    final h = size.height;
-    return Path()
-      ..moveTo(step, 0)
-      ..lineTo(w - step, 0)
-      ..lineTo(w - step, step)
-      ..lineTo(w, step)
-      ..lineTo(w, h - step)
-      ..lineTo(w - step, h - step)
-      ..lineTo(w - step, h)
-      ..lineTo(step, h)
-      ..lineTo(step, h - step)
-      ..lineTo(0, h - step)
-      ..lineTo(0, step)
-      ..lineTo(step, step)
-      ..close();
-  }
-
-  @override
-  bool shouldReclip(_PixelCornerClipper oldClipper) => false;
-}
-
-/// A soft dark-under-light halo so the mini card's text and kaomoji stay
+/// A soft dark-under-light halo so the mini card's text and mood badge stay
 /// readable when they're sitting directly on an arbitrary desktop
-/// background (transparent mode) rather than our own pastel fill: the dark
+/// background (transparent mode) rather than our own surface fill: the dark
 /// layer keeps it legible over bright wallpaper, the light layer keeps it
 /// legible over dark wallpaper, and stacked with no offset neither reads as
 /// a directional drop shadow.
@@ -316,7 +282,7 @@ const List<Shadow> _legibilityHalo = [
 ///
 /// The slot this widget always was: hand it a composited [scene] (ADR-13's
 /// paper-doll layers, resolved by [resolveArtScene]) and it draws the art;
-/// hand it nothing and it draws their mood kaomoji at display size, exactly
+/// hand it nothing and it draws their mood badge at display size, exactly
 /// as before. The card around it never moves a pixel either way, which is
 /// why the fallback is a real feature rather than a placeholder: a couple
 /// who never draws anything still has a complete partner window.
@@ -340,17 +306,17 @@ class PartnerPortrait extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = context.colors;
     if (scene.isNotEmpty) return ArtSceneView(scene: scene);
 
-    var style = AppTextStyles.kaomojiLarge.copyWith(
-      color: mood?.colorOf(colors) ?? colors.ink,
-    );
-    if (legible) style = style.copyWith(shadows: _legibilityHalo);
     return Center(
       child: FittedBox(
         fit: BoxFit.scaleDown,
-        child: Text(mood?.kaomoji ?? '(. .)', maxLines: 1, style: style),
+        child: MoodBadge(
+          mood: mood,
+          size: 36,
+          textStyle: AppTextStyles.heading,
+          shadows: legible ? _legibilityHalo : null,
+        ),
       ),
     );
   }

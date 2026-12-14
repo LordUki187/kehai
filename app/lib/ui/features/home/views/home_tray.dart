@@ -380,7 +380,7 @@ class _TrayBar extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.chrome,
-        border: Border(top: BorderSide(color: colors.ink, width: 2)),
+        border: Border(top: BorderSide(color: colors.border)),
       ),
       padding: const EdgeInsets.fromLTRB(6, 6, 6, 6),
       child: SafeArea(

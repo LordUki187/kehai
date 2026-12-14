@@ -17,7 +17,7 @@ import '../../core/widgets/win_glyph_button.dart';
 import 'portal_auto_accept_dialog.dart';
 import 'portal_curtain_painter.dart';
 
-/// The curtain: a full-screen, painted-pixel window between two homes
+/// The curtain: a full-screen illustrated window between two homes
 /// (kb/features.md "Portal mode"). Talks to [PortalCallSurface], not
 /// [PortalEngine] directly — see that interface's own note — so nothing
 /// here can reach past it to open a camera. Every path from idle to
@@ -94,7 +94,7 @@ class _PortalCallScreenState extends State<PortalCallScreen>
         : Listenable.merge([widget.engine, darkListenable]);
 
     return Scaffold(
-      backgroundColor: colors.ink,
+      backgroundColor: colors.bg,
       // No visible title bar — the curtain fills the whole window on
       // purpose — so a screen reader needs this said explicitly instead of
       // reading it off chrome.
@@ -199,10 +199,10 @@ class _PortalCurtainBody extends StatelessWidget {
                     offset: _open ? const Offset(-1, 0) : Offset.zero,
                     child: CustomPaint(
                       painter: PortalDrapePainter(
-                        fill: colors.accent2,
-                        pleatShade: colors.chromeAlt,
-                        valance: colors.accent,
-                        ink: colors.ink,
+                        fill: colors.chromeAlt,
+                        pleatShade: colors.chrome,
+                        valance: colors.accent.withValues(alpha: 0.55),
+                        ink: colors.border,
                         rightSide: false,
                         sway: _open ? 0 : sway,
                       ),
@@ -218,10 +218,10 @@ class _PortalCurtainBody extends StatelessWidget {
                     offset: _open ? const Offset(1, 0) : Offset.zero,
                     child: CustomPaint(
                       painter: PortalDrapePainter(
-                        fill: colors.accent2,
-                        pleatShade: colors.chromeAlt,
-                        valance: colors.accent,
-                        ink: colors.ink,
+                        fill: colors.chromeAlt,
+                        pleatShade: colors.chrome,
+                        valance: colors.accent.withValues(alpha: 0.55),
+                        ink: colors.border,
                         rightSide: true,
                         sway: _open ? 0 : sway,
                       ),
@@ -239,13 +239,13 @@ class _PortalCurtainBody extends StatelessWidget {
             child: Row(
               children: [
                 WinGlyphButton(
-                  glyph: '◂',
+                  icon: Icons.arrow_back_rounded,
                   tooltip: AppStrings.back,
                   onTap: () => Navigator.of(context).maybePop(),
                 ),
                 const Spacer(),
                 WinGlyphButton(
-                  glyph: '✧',
+                  icon: Icons.tune_rounded,
                   tooltip: AppStrings.portalAutoAcceptTitle,
                   onTap: onOpenSettings,
                 ),
@@ -375,7 +375,7 @@ class _IdleContent extends StatelessWidget {
                   AppStrings.portalDarkWindow,
                   key: const Key('portal-dark-window'),
                   textAlign: TextAlign.center,
-                  style: AppTextStyles.body2.copyWith(color: colors.surface),
+                  style: AppTextStyles.body2.copyWith(color: colors.ink),
                 ),
                 const SizedBox(height: 14),
               ],
@@ -383,6 +383,7 @@ class _IdleContent extends StatelessWidget {
                 opacity: partnerDark ? 0.55 : 1,
                 child: PixelButton(
                   key: const Key('portal-knock-button'),
+                  icon: Icons.door_front_door_outlined,
                   label: AppStrings.portalKnockButton,
                   primary: !partnerDark,
                   onPressed: onKnock,
@@ -398,7 +399,7 @@ class _IdleContent extends StatelessWidget {
           child: Center(
             child: Text(
               AppStrings.portalCurtainHint,
-              style: AppTextStyles.caption.copyWith(color: colors.surface),
+              style: AppTextStyles.caption.copyWith(color: colors.ink),
             ),
           ),
         ),
@@ -422,7 +423,7 @@ class _KnockingContent extends StatelessWidget {
           _Pulse(
             child: Text(
               AppStrings.portalKnocking,
-              style: AppTextStyles.body1.copyWith(color: colors.surface),
+              style: AppTextStyles.body1.copyWith(color: colors.ink),
             ),
           ),
           const SizedBox(height: 18),
@@ -453,7 +454,7 @@ class _KnockedContent extends StatelessWidget {
           Text(
             AppStrings.portalKnockedTitle,
             textAlign: TextAlign.center,
-            style: AppTextStyles.heading.copyWith(color: colors.surface),
+            style: AppTextStyles.heading.copyWith(color: colors.ink),
           ),
           const SizedBox(height: 20),
           Row(
@@ -489,7 +490,7 @@ class _ConnectingContent extends StatelessWidget {
       child: _Pulse(
         child: Text(
           AppStrings.portalConnecting,
-          style: AppTextStyles.body1.copyWith(color: colors.surface),
+          style: AppTextStyles.body1.copyWith(color: colors.ink),
         ),
       ),
     );
@@ -579,7 +580,7 @@ class _LocalPreview extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.surface,
-        border: Border.all(color: colors.ink, width: 2),
+        border: Border.all(color: colors.border),
       ),
       child: view == null
           ? null

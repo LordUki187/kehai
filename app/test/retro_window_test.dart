@@ -8,17 +8,21 @@ void main() {
   testWidgets('RetroWindow renders its title and child', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
-        home: const Scaffold(
-          body: RetroWindow(title: 'our desktop', child: Text('hello, love')),
+        theme: AppTheme.dark(),
+        home: Scaffold(
+          body: RetroWindow(
+            title: 'our desktop',
+            onMinimize: () {},
+            onClose: () {},
+            child: const Text('hello, love'),
+          ),
         ),
       ),
     );
 
     expect(find.text('our desktop'), findsOneWidget);
     expect(find.text('hello, love'), findsOneWidget);
-    // Decorative win-chrome glyphs.
-    expect(find.text('★'), findsOneWidget);
-    expect(find.text('♥\uFE0E'), findsOneWidget);
+    expect(find.byIcon(Icons.remove_rounded), findsOneWidget);
+    expect(find.byIcon(Icons.close_rounded), findsOneWidget);
   });
 }

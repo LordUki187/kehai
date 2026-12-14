@@ -118,7 +118,10 @@ class _PortalAutoAcceptContentState extends State<_PortalAutoAcceptContent> {
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Text('–', style: AppTextStyles.body1.copyWith(color: colors.ink)),
+                    Text(
+                      '–',
+                      style: AppTextStyles.body1.copyWith(color: colors.ink),
+                    ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: _HourPicker(
@@ -162,7 +165,7 @@ class _HourPicker extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: colors.surface,
-        border: Border.all(color: colors.ink, width: 2),
+        border: Border.all(color: colors.border),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 8),
       child: DropdownButtonHideUnderline(

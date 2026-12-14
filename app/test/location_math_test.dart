@@ -49,23 +49,32 @@ void main() {
     });
 
     test('one degree of longitude on the equator is ~111.2 km', () {
-      expect(haversineKm(lat1: 0, lon1: 0, lat2: 0, lon2: 1), closeTo(111.2, 0.1));
+      expect(
+        haversineKm(lat1: 0, lon1: 0, lat2: 0, lon2: 1),
+        closeTo(111.2, 0.1),
+      );
     });
 
     test('one degree of latitude is ~111.2 km anywhere', () {
-      expect(haversineKm(lat1: 0, lon1: 0, lat2: 1, lon2: 0), closeTo(111.2, 0.1));
+      expect(
+        haversineKm(lat1: 0, lon1: 0, lat2: 1, lon2: 0),
+        closeTo(111.2, 0.1),
+      );
       expect(
         haversineKm(lat1: 60, lon1: 30, lat2: 61, lon2: 30),
         closeTo(111.2, 0.1),
       );
     });
 
-    test('longitude shrinks with latitude — 1° at 60°N is half the equator', () {
-      expect(
-        haversineKm(lat1: 60, lon1: 0, lat2: 60, lon2: 1),
-        closeTo(55.6, 0.2),
-      );
-    });
+    test(
+      'longitude shrinks with latitude — 1° at 60°N is half the equator',
+      () {
+        expect(
+          haversineKm(lat1: 60, lon1: 0, lat2: 60, lon2: 1),
+          closeTo(55.6, 0.2),
+        );
+      },
+    );
 
     test('antipodal points are half the circumference, with no NaN', () {
       final km = haversineKm(lat1: 0, lon1: 0, lat2: 0, lon2: 180);
@@ -110,17 +119,13 @@ void main() {
       Duration age = Duration.zero,
       double lat = 50.0647,
       double lon = 19.9450,
-    }) => _point(
-      userId: 'them',
-      lat: lat,
-      lon: lon,
-      recorded: now.subtract(age),
-    );
+    }) =>
+        _point(userId: 'them', lat: lat, lon: lon, recorded: now.subtract(age));
 
     test('two fresh points give the contract line', () {
       expect(
         formatDistanceApart(mine: mine(), theirs: theirs(), now: now),
-        '~252 km apart ♡\uFE0E',
+        '~252 km apart',
       );
     });
 
@@ -132,7 +137,7 @@ void main() {
         theirs: theirs(lat: 52.2697, lon: 21.0122),
         now: now,
       );
-      expect(line, matches(r'^~\d\.\d km apart ♡\uFE0E$'));
+      expect(line, matches(r'^~\d\.\d km apart$'));
     });
 
     test('inside GPS noise it stops calling it "apart"', () {
@@ -142,7 +147,7 @@ void main() {
           theirs: theirs(lat: 52.2297, lon: 21.0124),
           now: now,
         ),
-        'right here together ♡\uFE0E',
+        'right here together',
       );
     });
 
@@ -205,7 +210,7 @@ void main() {
           partnerGhost: GhostState.until(now.add(const Duration(hours: 1))),
           now: now,
         ),
-        '~252 km apart ♡\uFE0E',
+        '~252 km apart',
       );
     });
 
@@ -232,7 +237,7 @@ void main() {
           ),
           now: now,
         ),
-        '~252 km apart ♡\uFE0E',
+        '~252 km apart',
       );
     });
 

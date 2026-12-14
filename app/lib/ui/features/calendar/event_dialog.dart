@@ -112,7 +112,13 @@ class _EventDialogContentState extends State<_EventDialogContent> {
     );
     if (picked == null) return;
     setState(() {
-      _starts = DateTime(picked.year, picked.month, picked.day, _starts.hour, _starts.minute);
+      _starts = DateTime(
+        picked.year,
+        picked.month,
+        picked.day,
+        _starts.hour,
+        _starts.minute,
+      );
       if (_ends != null && _ends!.isBefore(_starts)) _ends = null;
     });
   }
@@ -145,7 +151,13 @@ class _EventDialogContentState extends State<_EventDialogContent> {
     if (picked == null) return;
     setState(() {
       final base = _ends ?? _starts;
-      _ends = DateTime(picked.year, picked.month, picked.day, base.hour, base.minute);
+      _ends = DateTime(
+        picked.year,
+        picked.month,
+        picked.day,
+        base.hour,
+        base.minute,
+      );
     });
   }
 
@@ -158,7 +170,13 @@ class _EventDialogContentState extends State<_EventDialogContent> {
     if (picked == null) return;
     setState(() {
       final day = _ends ?? _starts;
-      _ends = DateTime(day.year, day.month, day.day, picked.hour, picked.minute);
+      _ends = DateTime(
+        day.year,
+        day.month,
+        day.day,
+        picked.hour,
+        picked.minute,
+      );
     });
   }
 
@@ -299,7 +317,7 @@ class _EventDialogContentState extends State<_EventDialogContent> {
                       child: BevelBox(
                         color: c.colorOf(colors),
                         style: selected ? BevelStyle.sunken : BevelStyle.raised,
-                        thickness: selected ? 3 : 2,
+                        thickness: selected ? 2 : 1,
                         padding: const EdgeInsets.all(10),
                         child: const SizedBox(width: 16, height: 16),
                       ),

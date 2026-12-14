@@ -179,7 +179,7 @@ class PrefsService {
       _prefs.setBool(_shareVitalsKey, value);
 
   /// Desktop only: "OLED care" — the always-there mini card gets nudged a
-  /// few pixels every so often so a static pastel rectangle can't burn
+  /// few pixels every so often so a static dark rectangle can't burn
   /// into an OLED panel. Off by default; the tray menu's checkbox owns it.
   bool get oledCareEnabled => _prefs.getBool(_oledCareEnabledKey) ?? false;
 

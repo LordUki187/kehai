@@ -29,8 +29,7 @@ class DailyQuestionWindow extends StatefulWidget {
 
   final QuestionsViewModel viewModel;
 
-  /// Makes the window's ♥ functional when shown inside the desktop
-  /// companion drawer; decorative (null) in the other layouts.
+  /// Optional close action for the desktop companion drawer.
   final VoidCallback? onClose;
 
   @override
@@ -108,7 +107,7 @@ class _DailyQuestionWindowState extends State<DailyQuestionWindow> {
       const SizedBox(height: 4),
       Text(
         question.questionPl,
-        style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+        style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
       ),
       const SizedBox(height: 12),
       if (state == DailyQuestionState.revealed)
@@ -125,7 +124,7 @@ class _DailyQuestionWindowState extends State<DailyQuestionWindow> {
           ),
           Text(
             AppStrings.questionsWaitingBody,
-            style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+            style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
           ),
           const SizedBox(height: 8),
         ],
@@ -205,7 +204,8 @@ class _RevealedAnswersState extends State<_RevealedAnswers> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    final reduceMotion =
+        MediaQuery.maybeOf(context)?.disableAnimations ?? false;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -228,7 +228,7 @@ class _RevealedAnswersState extends State<_RevealedAnswers> {
                 ),
                 child: Text(
                   '✧',
-                  style: AppTextStyles.kaomojiMedium.copyWith(
+                  style: AppTextStyles.symbolMedium.copyWith(
                     color: colors.accent,
                   ),
                 ),
@@ -254,11 +254,7 @@ class _RevealedAnswersState extends State<_RevealedAnswers> {
             if (narrow) {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  tiles[0],
-                  const SizedBox(height: 8),
-                  tiles[1],
-                ],
+                children: [tiles[0], const SizedBox(height: 8), tiles[1]],
               );
             }
             return Row(
@@ -277,7 +273,11 @@ class _RevealedAnswersState extends State<_RevealedAnswers> {
 }
 
 class _AnswerTile extends StatelessWidget {
-  const _AnswerTile({required this.label, required this.text, required this.tint});
+  const _AnswerTile({
+    required this.label,
+    required this.text,
+    required this.tint,
+  });
 
   final String label;
   final String text;
@@ -293,10 +293,7 @@ class _AnswerTile extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            label,
-            style: AppTextStyles.caption.copyWith(color: tint),
-          ),
+          Text(label, style: AppTextStyles.caption.copyWith(color: tint)),
           const SizedBox(height: 4),
           Text(text, style: AppTextStyles.body2.copyWith(color: colors.ink)),
         ],

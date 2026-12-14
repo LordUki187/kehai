@@ -5,8 +5,7 @@ import '../theme/app_text_styles.dart';
 import 'bevel_box.dart';
 import 'pixel_focus_border.dart';
 
-/// A chunky Win95-style bevel button. Pressed state flips the bevel from
-/// raised to sunken instead of using Material ripple/elevation.
+/// A rounded action button with a subtle pressed state.
 class PixelButton extends StatefulWidget {
   const PixelButton({
     super.key,
@@ -41,7 +40,7 @@ class _PixelButtonState extends State<PixelButton> {
     final colors = context.colors;
     final enabled = widget.onPressed != null;
     final fill = widget.primary ? colors.accent : colors.chrome;
-    final textColor = widget.primary ? colors.surface : colors.ink;
+    final textColor = widget.primary ? colors.bg : colors.ink;
 
     return PixelFocusBorder(
       focused: _focused,
@@ -64,6 +63,7 @@ class _PixelButtonState extends State<PixelButton> {
                 padding: widget.dense
                     ? const EdgeInsets.symmetric(horizontal: 8, vertical: 3)
                     : const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
+                radius: 10,
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

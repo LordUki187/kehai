@@ -213,10 +213,7 @@ class _InviteCodeReveal extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          '(｡♥\uFE0E‿♥\uFE0E｡)',
-          style: AppTextStyles.kaomojiMedium.copyWith(color: colors.accent),
-        ),
+        Icon(Icons.mail_outline_rounded, size: 36, color: colors.accent),
         const SizedBox(height: 12),
         Text(AppStrings.inviteCodeLabel, style: AppTextStyles.caption),
         const SizedBox(height: 6),

@@ -72,7 +72,7 @@ void main() {
 
   Future<void> pumpWindow(WidgetTester tester) => tester.pumpWidget(
     MaterialApp(
-      theme: AppTheme.light(),
+      theme: AppTheme.dark(),
       home: Scaffold(body: ThumbKissWindow(viewModel: viewModel)),
     ),
   );

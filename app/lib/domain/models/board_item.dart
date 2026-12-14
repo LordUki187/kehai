@@ -45,7 +45,7 @@ class BoardItem {
   /// Absolute PB file URL — only set when [type] is [BoardItemType.photo].
   final String? imageUrl;
 
-  /// A single glyph/kaomoji token — only meaningful when [type] is
+  /// A single glyph token — only meaningful when [type] is
   /// [BoardItemType.sticker].
   final String sticker;
 

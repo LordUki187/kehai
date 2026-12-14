@@ -7,6 +7,7 @@ import '../../core/strings/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/widgets/bevel_box.dart';
+import '../../core/widgets/mood_badge.dart';
 import '../../core/widgets/retro_window.dart';
 import 'jar_painter.dart';
 import 'mood_jar_view_model.dart';
@@ -51,7 +52,7 @@ String _dayHeading(JarDayGroup group) {
 
 /// Looks up [id] in [MoodCatalog] without [MoodCatalog.byId]'s "fall back
 /// to happy" behavior — an unrecognized mood id in the jar should read as
-/// unrecognized (ink, no kaomoji), not silently masquerade as a real mood
+/// unrecognized (ink, no icon), not silently masquerade as a real mood
 /// nobody actually picked.
 Mood? _moodOrNull(String id) {
   for (final mood in MoodCatalog.all) {
@@ -68,8 +69,7 @@ class MoodJarWindow extends StatelessWidget {
 
   final MoodJarViewModel viewModel;
 
-  /// Makes the window's ♥ functional when it's shown inside the desktop
-  /// companion drawer; decorative (null) in the other layouts.
+  /// Optional close action for the desktop companion drawer.
   final VoidCallback? onClose;
 
   @override
@@ -121,7 +121,7 @@ class MoodJarWindow extends StatelessWidget {
                     child: Text(
                       _dayHeading(group),
                       style: AppTextStyles.caption.copyWith(
-                        color: colors.chromeAlt,
+                        color: colors.mutedInk,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -140,7 +140,7 @@ class MoodJarWindow extends StatelessWidget {
   }
 }
 
-/// One bead's row in the list below the jar: kaomoji, mood label + who,
+/// One bead's row in the list below the jar: icon, mood label + who,
 /// and the optional note underneath.
 class _JarEntryRow extends StatelessWidget {
   const _JarEntryRow({required this.entry, required this.isMine});
@@ -152,7 +152,6 @@ class _JarEntryRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final colors = context.colors;
     final mood = _moodOrNull(entry.mood);
-    final color = mood?.colorOf(colors) ?? colors.ink;
     final who = isMine ? _jarYou : _jarPartner;
 
     return Padding(
@@ -162,12 +161,7 @@ class _JarEntryRow extends StatelessWidget {
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              // An unrecognized mood id still gets a face — just a
-              // confused one, in ink, rather than no kaomoji at all.
-              mood?.kaomoji ?? '(・_・?)',
-              style: AppTextStyles.body2.copyWith(color: color),
-            ),
+            MoodBadge(mood: mood, size: 20, showLabel: false),
             const SizedBox(width: 8),
             Expanded(
               child: Column(
@@ -186,7 +180,7 @@ class _JarEntryRow extends StatelessWidget {
                     Text(
                       entry.note,
                       style: AppTextStyles.caption.copyWith(
-                        color: colors.chromeAlt,
+                        color: colors.mutedInk,
                       ),
                     ),
                   ],

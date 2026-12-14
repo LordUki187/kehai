@@ -36,7 +36,7 @@ int daysUntil(DateTime target, {DateTime? now}) =>
     daysBetweenDates(now ?? DateTime.now(), target);
 
 /// Friendly "in N days" / "today!! ✧" / "N days ago" label for a countdown
-/// row — kb voice: warm, kaomoji accents.
+/// row — kb voice: warm, quiet accents.
 String countdownDayLabel(int days) {
   if (days == 0) return AppStrings.countdownToday;
   if (days > 0) return AppStrings.countdownInDays(days);

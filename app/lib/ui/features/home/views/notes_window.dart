@@ -17,8 +17,7 @@ class NotesWindow extends StatelessWidget {
 
   final NotesViewModel viewModel;
 
-  /// Makes the window's ♥ functional when it's shown inside the desktop
-  /// companion drawer; decorative (null) in the other layouts.
+  /// Optional close action for the desktop companion drawer.
   final VoidCallback? onClose;
 
   void _openDialog(BuildContext context, {Note? existing}) {
@@ -87,7 +86,7 @@ class NotesWindow extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: PixelButton(
               primary: true,
-              icon: Icons.favorite,
+              icon: Icons.add,
               label: AppStrings.addNote,
               onPressed: () => _openDialog(context),
             ),

@@ -16,7 +16,7 @@ class PartnerWidgetKeys {
   const PartnerWidgetKeys._();
 
   static const partnerName = 'partner_name';
-  static const moodKaomoji = 'mood_kaomoji';
+  static const moodLabel = 'mood_label';
   static const ambientLine = 'ambient_line';
   static const updatedEpochMs = 'updated_epoch_ms';
 }
@@ -26,23 +26,23 @@ class PartnerWidgetKeys {
 const String partnerWidgetReceiver = 'app.kehai.widget.PartnerWidgetReceiver';
 
 /// The four values the home-screen widget renders: partner name, mood
-/// kaomoji (large), ambient line, and the epoch millis the widget derives
+/// label (large), ambient line, and the epoch millis the widget derives
 /// "updated Xm ago" from in Kotlin.
 ///
-/// A null [partnerName] is the empty state ("waiting for them ( . .)") —
+/// A null [partnerName] is the empty state ("waiting for them") —
 /// the widget shows that whenever the key is absent, same convention as
 /// [PartnerWidgetKeys].
 @immutable
 class PartnerWidgetData {
   const PartnerWidgetData({
     this.partnerName,
-    this.moodKaomoji,
+    this.moodLabel,
     this.ambientLine,
     this.updatedEpochMs,
   });
 
   final String? partnerName;
-  final String? moodKaomoji;
+  final String? moodLabel;
   final String? ambientLine;
   final int? updatedEpochMs;
 
@@ -50,18 +50,18 @@ class PartnerWidgetData {
   bool operator ==(Object other) =>
       other is PartnerWidgetData &&
       other.partnerName == partnerName &&
-      other.moodKaomoji == moodKaomoji &&
+      other.moodLabel == moodLabel &&
       other.ambientLine == ambientLine &&
       other.updatedEpochMs == updatedEpochMs;
 
   @override
   int get hashCode =>
-      Object.hash(partnerName, moodKaomoji, ambientLine, updatedEpochMs);
+      Object.hash(partnerName, moodLabel, ambientLine, updatedEpochMs);
 
   @override
   String toString() =>
-      'PartnerWidgetData(partnerName: $partnerName, moodKaomoji: '
-      '$moodKaomoji, ambientLine: $ambientLine, updatedEpochMs: '
+      'PartnerWidgetData(partnerName: $partnerName, moodLabel: '
+      '$moodLabel, ambientLine: $ambientLine, updatedEpochMs: '
       '$updatedEpochMs)';
 }
 
@@ -89,7 +89,7 @@ PartnerWidgetData buildPartnerWidgetData({
 
   return PartnerWidgetData(
     partnerName: partnerName,
-    moodKaomoji: mood?.kaomoji,
+    moodLabel: mood?.label,
     ambientLine: ambient?.text ?? AppStrings.ambientAway,
     updatedEpochMs: status?.updated.millisecondsSinceEpoch,
   );
@@ -117,8 +117,8 @@ Future<void> updatePartnerWidget({
       data.partnerName,
     );
     await HomeWidget.saveWidgetData<String>(
-      PartnerWidgetKeys.moodKaomoji,
-      data.moodKaomoji,
+      PartnerWidgetKeys.moodLabel,
+      data.moodLabel,
     );
     await HomeWidget.saveWidgetData<String>(
       PartnerWidgetKeys.ambientLine,

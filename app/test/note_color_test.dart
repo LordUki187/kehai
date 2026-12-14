@@ -22,14 +22,14 @@ void main() {
 
   group('NoteColor.colorOf', () {
     test('maps each color to its theme token (light theme)', () {
-      expect(NoteColor.pink.colorOf(AppColors.light), AppColors.light.chrome);
-      expect(NoteColor.mint.colorOf(AppColors.light), AppColors.light.mint);
-      expect(NoteColor.sky.colorOf(AppColors.light), AppColors.light.sky);
+      expect(NoteColor.pink.colorOf(AppColors.dark), AppColors.dark.chrome);
+      expect(NoteColor.mint.colorOf(AppColors.dark), AppColors.dark.mint);
+      expect(NoteColor.sky.colorOf(AppColors.dark), AppColors.dark.sky);
     });
 
     test('butter is the fixed one-off constant in both themes', () {
       expect(
-        NoteColor.butter.colorOf(AppColors.light),
+        NoteColor.butter.colorOf(AppColors.dark),
         NoteColor.butterConstant,
       );
       expect(
@@ -41,9 +41,9 @@ void main() {
     test(
       'lavender is a distinct tint, not identical to chromeAlt or accent2',
       () {
-        final lavender = NoteColor.lavender.colorOf(AppColors.light);
-        expect(lavender, isNot(AppColors.light.chromeAlt));
-        expect(lavender, isNot(AppColors.light.accent2));
+        final lavender = NoteColor.lavender.colorOf(AppColors.dark);
+        expect(lavender, isNot(AppColors.dark.chromeAlt));
+        expect(lavender, isNot(AppColors.dark.accent2));
       },
     );
 

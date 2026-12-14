@@ -9,11 +9,7 @@ import 'package:couples_app/ui/core/strings/app_strings.dart';
 import 'package:couples_app/ui/core/theme/app_theme.dart';
 import 'package:couples_app/ui/features/settings/views/sound_settings_dialog.dart';
 
-import 'support/pixel_fonts.dart';
-
 void main() {
-  setUpAll(loadPixelFonts);
-
   /// `supportedOverride: false` keeps the platform plugin out of a widget
   /// test — the picker's persistence and rendering are what's under test,
   /// and both are platform-free.
@@ -26,7 +22,7 @@ void main() {
     final n = await notifier();
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
+        theme: AppTheme.dark(),
         home: Scaffold(
           body: SingleChildScrollView(child: SoundSettingsContent(notifier: n)),
         ),
@@ -77,6 +73,8 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final n = await pumpWindow(tester);
 
+    await tester.ensureVisible(find.byKey(const Key('sound-reveal-silent')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('sound-reveal-silent')));
     await tester.pumpAndSettle();
 

@@ -75,7 +75,9 @@ class GhostControls extends StatelessWidget {
               buttonKey: const Key('ghost-tomorrow'),
               label: AppStrings.ghostPauseTomorrow,
               tooltip: AppStrings.ghostPauseTomorrowTooltip,
-              onPressed: busy ? null : () => onChoose(GhostOption.untilTomorrow),
+              onPressed: busy
+                  ? null
+                  : () => onChoose(GhostOption.untilTomorrow),
             ),
             _GhostButton(
               buttonKey: const Key('ghost-indefinite'),
@@ -97,7 +99,7 @@ class GhostControls extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           AppStrings.ghostExplainer,
-          style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+          style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
         ),
       ],
     );

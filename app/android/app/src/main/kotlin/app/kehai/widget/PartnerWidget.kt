@@ -33,7 +33,7 @@ import es.antonborri.home_widget.actionStartActivity
 /**
  * Glance rendering of design-language.md's "signature element" — the
  * partner window — shrunk to a home-screen widget: partner name, mood
- * kaomoji (large), ambient line, and "updated Xm ago".
+ * moodLabel (large), ambient line, and "updated Xm ago".
  *
  * This class owns zero business logic, exactly like the ongoing
  * notification's Kotlin side (see `KehaiForegroundTask`/
@@ -59,12 +59,12 @@ class PartnerWidgetAppWidget : GlanceAppWidget() {
     }
 }
 
-private val BgColor = Color(0xFFFDF3F8)
-private val ChromeColor = Color(0xFFF4CBDC)
-private val InkColor = Color(0xFF362D3B)
+private val BgColor = Color(0xFF18141D)
+private val ChromeColor = Color(0xFF332A39)
+private val InkColor = Color(0xFFF4EDF3)
 
 private const val KEY_PARTNER_NAME = "partner_name"
-private const val KEY_MOOD_KAOMOJI = "mood_kaomoji"
+private const val KEY_MOOD_LABEL = "mood_label"
 private const val KEY_AMBIENT_LINE = "ambient_line"
 private const val KEY_UPDATED_EPOCH_MS = "updated_epoch_ms"
 
@@ -72,7 +72,7 @@ private const val KEY_UPDATED_EPOCH_MS = "updated_epoch_ms"
 private fun PartnerWidgetContent(context: Context, currentState: HomeWidgetGlanceState) {
     val prefs = currentState.preferences
     val partnerName = prefs.getString(KEY_PARTNER_NAME, null)
-    val kaomoji = prefs.getString(KEY_MOOD_KAOMOJI, null)
+    val moodLabel = prefs.getString(KEY_MOOD_LABEL, null)
     val ambientLine = prefs.getString(KEY_AMBIENT_LINE, null)
     val updatedEpochMs =
         if (prefs.contains(KEY_UPDATED_EPOCH_MS)) prefs.getLong(KEY_UPDATED_EPOCH_MS, 0L)
@@ -85,7 +85,7 @@ private fun PartnerWidgetContent(context: Context, currentState: HomeWidgetGlanc
                 .cornerRadius(16.dp)
                 .clickable(actionStartActivity<MainActivity>(context)),
     ) {
-        // chrome-pink header strip
+        // Tonal header strip.
         Box(
             modifier =
                 GlanceModifier.fillMaxWidth()
@@ -113,8 +113,13 @@ private fun PartnerWidgetContent(context: Context, currentState: HomeWidgetGlanc
                 verticalAlignment = Alignment.Vertical.CenterVertically,
             ) {
                 Text(
-                    text = kaomoji ?: "",
-                    style = TextStyle(color = ColorProvider(InkColor), fontSize = 28.sp),
+                    text = moodLabel ?: "",
+                    style =
+                        TextStyle(
+                            color = ColorProvider(InkColor),
+                            fontSize = 22.sp,
+                            fontWeight = FontWeight.Medium,
+                        ),
                     maxLines = 1,
                 )
                 if (!ambientLine.isNullOrEmpty()) {
@@ -146,7 +151,7 @@ private fun EmptyState() {
         verticalAlignment = Alignment.Vertical.CenterVertically,
     ) {
         Text(
-            text = "waiting for them ( . .)",
+            text = "waiting for them",
             style = TextStyle(color = ColorProvider(InkColor), fontSize = 13.sp),
         )
     }

@@ -37,13 +37,13 @@ PartnerStatus _status({String moodId = 'sleepy', String note = ''}) {
 
 void main() {
   group('buildPartnerNotification', () {
-    test('titles with the partner name and their mood kaomoji', () {
+    test('titles with the partner name and their mood label', () {
       final content = buildPartnerNotification(
         partnerName: 'mati',
         status: _status(moodId: 'sleepy'),
         partnerDevices: const [],
       );
-      expect(content.title, 'mati  (￣o￣) zzZ');
+      expect(content.title, 'mati · sleepy');
     });
 
     test('falls back to just the name when there is no status yet', () {

@@ -25,8 +25,7 @@ class BoardWindow extends StatelessWidget {
 
   final BoardViewModel viewModel;
 
-  /// Makes the window's ♥ functional when it's shown inside the desktop
-  /// companion drawer; decorative (null) in the other layouts.
+  /// Optional close action for the desktop companion drawer.
   final VoidCallback? onClose;
 
   @override
@@ -80,7 +79,8 @@ class _BoardSurfaceState extends State<_BoardSurface> {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final showEmpty = widget.viewModel.items.isEmpty && !widget.viewModel.isLoading;
+    final showEmpty =
+        widget.viewModel.items.isEmpty && !widget.viewModel.isLoading;
     final items = List<BoardItem>.of(widget.viewModel.items)
       ..sort((a, b) => a.z.compareTo(b.z));
 
@@ -108,7 +108,7 @@ class _BoardSurfaceState extends State<_BoardSurface> {
                   child: DecoratedBox(
                     decoration: BoxDecoration(
                       color: colors.bg,
-                      border: Border.all(color: colors.ink, width: 2),
+                      border: Border.all(color: colors.border),
                     ),
                     child: ClipRect(
                       child: Stack(
@@ -142,8 +142,9 @@ class _BoardSurfaceState extends State<_BoardSurface> {
                               boardSize: boardSize,
                               selected: _selectedId == item.id,
                               onSelect: () => setState(
-                                () => _selectedId =
-                                    _selectedId == item.id ? null : item.id,
+                                () => _selectedId = _selectedId == item.id
+                                    ? null
+                                    : item.id,
                               ),
                               onDelete: () {
                                 setState(() => _selectedId = null);
@@ -326,7 +327,7 @@ class _BoardItemContent extends StatelessWidget {
     final colors = context.colors;
     final selectedBorder = selected
         ? Border.all(color: colors.accent, width: 3)
-        : Border.all(color: colors.ink, width: 1);
+        : Border.all(color: colors.border);
 
     switch (item.type) {
       case BoardItemType.note:
@@ -350,7 +351,10 @@ class _BoardItemContent extends StatelessWidget {
           width: size,
           height: size,
           padding: const EdgeInsets.all(4),
-          decoration: BoxDecoration(color: colors.surface, border: selectedBorder),
+          decoration: BoxDecoration(
+            color: colors.surface,
+            border: selectedBorder,
+          ),
           child: item.imageUrl == null
               ? ColoredBox(color: colors.chromeAlt)
               : Image.network(
@@ -371,14 +375,16 @@ class _BoardItemContent extends StatelessWidget {
           height: size,
           alignment: Alignment.center,
           decoration: selected
-              ? BoxDecoration(border: Border.all(color: colors.accent, width: 2))
+              ? BoxDecoration(
+                  border: Border.all(color: colors.accent, width: 2),
+                )
               : null,
           child: Text(
             item.sticker,
             textAlign: TextAlign.center,
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: AppTextStyles.kaomojiMedium.copyWith(color: colors.ink),
+            style: AppTextStyles.symbolMedium.copyWith(color: colors.ink),
           ),
         );
     }

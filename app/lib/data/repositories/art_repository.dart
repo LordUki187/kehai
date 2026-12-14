@@ -39,7 +39,7 @@ ArtLayer? artLayerFromRecord(PocketBase pb, RecordModel r) {
 ///
 /// Like the other picture collections, every call treats a 404 as "no art
 /// yet" instead of an error, so a client pointed at a server that hasn't
-/// run migration 10 shows the kaomoji fallback rather than crashing.
+/// run migration 10 shows the mood badge fallback rather than crashing.
 class ArtRepository {
   ArtRepository(this._pb);
 

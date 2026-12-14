@@ -90,7 +90,7 @@ class FileRow extends StatelessWidget {
                               Text(
                                 caption,
                                 style: AppTextStyles.caption.copyWith(
-                                  color: colors.chromeAlt,
+                                  color: colors.mutedInk,
                                 ),
                               ),
                             ],

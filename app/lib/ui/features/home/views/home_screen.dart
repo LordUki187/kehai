@@ -15,6 +15,7 @@ import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/bevel_box.dart';
 import '../../../core/widgets/offline_badge.dart';
 import '../../../core/widgets/pixel_button.dart';
+import '../../../core/widgets/pixel_heart.dart';
 import '../../../core/widgets/retro_window.dart';
 import '../../../core/widgets/update_chip.dart';
 import '../../board/board_view_model.dart';
@@ -597,12 +598,7 @@ class _WaitingForPartner extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Center(
-            child: Text(
-              AppStrings.waitingKaomoji,
-              style: AppTextStyles.kaomojiLarge.copyWith(color: colors.accent2),
-            ),
-          ),
+          Center(child: PixelHeartIcon(size: 48, color: colors.accent2)),
           const SizedBox(height: 10),
           Text(
             AppStrings.waitingBody,

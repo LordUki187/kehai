@@ -55,7 +55,7 @@ class _DoodleCanvasDialogContentState
   late final DoodleCanvasState _state = DoodleCanvasState(
     color: const Color(
       0xFF362D3B,
-    ), // AppColors.light.ink — a sane default regardless of theme.
+    ), // AppColors.dark.ink — a sane default regardless of theme.
     brushWidth: _brushSmall,
   );
 
@@ -206,7 +206,7 @@ class _ColorSwatch extends StatelessWidget {
           child: BevelBox(
             color: color,
             style: selected ? BevelStyle.sunken : BevelStyle.raised,
-            thickness: selected ? 3 : 2,
+            thickness: selected ? 2 : 1,
             padding: const EdgeInsets.all(8),
             child: const SizedBox(width: 14, height: 14),
           ),

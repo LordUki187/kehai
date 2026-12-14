@@ -182,3 +182,24 @@ class _PixelHeartState extends State<PixelHeart>
     );
   }
 }
+
+/// Static pixel-heart icon for pings and other non-vital heart controls.
+class PixelHeartIcon extends StatelessWidget {
+  const PixelHeartIcon({super.key, this.color, this.outline, this.size = 16});
+
+  final Color? color;
+  final Color? outline;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.colors;
+    return CustomPaint(
+      size: Size.square(size),
+      painter: PixelHeartPainter(
+        fill: color ?? colors.accent,
+        outline: outline ?? colors.bg,
+      ),
+    );
+  }
+}

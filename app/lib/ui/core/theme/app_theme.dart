@@ -3,48 +3,41 @@ import 'package:flutter/material.dart';
 import 'app_colors.dart';
 import 'app_text_styles.dart';
 
-/// Builds the two [ThemeData] instances (light/dark) for the app. Keeps
-/// Material's default elevation/rounding switched off everywhere — the
-/// retro-OS look comes from [RetroWindow]/[BevelBox], not Material shadows.
 class AppTheme {
   const AppTheme._();
 
-  static ThemeData light() => _build(AppColors.light, Brightness.light);
-  static ThemeData dark() => _build(AppColors.dark, Brightness.dark);
-
-  static ThemeData _build(AppColors c, Brightness brightness) {
+  static ThemeData dark() {
+    const c = AppColors.dark;
     final base = ThemeData(
-      brightness: brightness,
+      brightness: Brightness.dark,
       useMaterial3: true,
       scaffoldBackgroundColor: c.bg,
-      fontFamily: AppTextStyles.body,
       colorScheme: ColorScheme(
-        brightness: brightness,
+        brightness: Brightness.dark,
         primary: c.accent,
-        onPrimary: c.surface,
+        onPrimary: c.bg,
         secondary: c.accent2,
-        onSecondary: c.ink,
+        onSecondary: c.bg,
         surface: c.surface,
         onSurface: c.ink,
         error: c.warn,
-        onError: c.ink,
+        onError: c.bg,
       ),
       splashFactory: NoSplash.splashFactory,
       highlightColor: Colors.transparent,
-      dividerColor: c.chromeAlt,
-      // Sharp corners everywhere — no default Material rounding.
+      dividerColor: c.border,
       cardTheme: CardThemeData(
         color: c.surface,
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: c.ink, width: 2),
-          borderRadius: BorderRadius.zero,
+          side: BorderSide(color: c.border),
+          borderRadius: BorderRadius.circular(16),
         ),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: c.surface,
-        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.zero),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
       ),
       textTheme: const TextTheme(
         titleLarge: AppTextStyles.heading,
@@ -57,31 +50,28 @@ class AppTheme {
         filled: true,
         fillColor: c.surface,
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.zero,
-          borderSide: BorderSide(color: c.ink, width: 2),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: c.border),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.zero,
-          borderSide: BorderSide(color: c.ink, width: 2),
+          borderRadius: BorderRadius.circular(12),
+          borderSide: BorderSide(color: c.border),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.zero,
+          borderRadius: BorderRadius.circular(12),
           borderSide: BorderSide(color: c.accent, width: 2),
         ),
-        labelStyle: AppTextStyles.body2.copyWith(color: c.ink),
-        hintStyle: AppTextStyles.body2.copyWith(
-          color: c.ink.withValues(alpha: 0.45),
-        ),
+        labelStyle: AppTextStyles.body2.copyWith(color: c.mutedInk),
+        hintStyle: AppTextStyles.body2.copyWith(color: c.mutedInk),
       ),
-      // Dotted pixel focus outline (design-language.md accessibility floor).
       focusColor: c.accent,
       textSelectionTheme: TextSelectionThemeData(
         cursorColor: c.accent,
-        selectionColor: c.accent2.withValues(alpha: 0.4),
+        selectionColor: c.accent2.withValues(alpha: 0.3),
         selectionHandleColor: c.accent,
       ),
     );
 
-    return base.copyWith(extensions: [AppColorsTheme(c)]);
+    return base.copyWith(extensions: const [AppColorsTheme(c)]);
   }
 }

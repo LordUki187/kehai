@@ -7,6 +7,7 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/widgets/bevel_box.dart';
 import '../../core/widgets/pixel_button.dart';
+import '../../core/widgets/mood_badge.dart';
 import '../../core/widgets/retro_window.dart';
 import '../../core/widgets/win_glyph_button.dart';
 import 'art_layer_dialog.dart';
@@ -35,8 +36,7 @@ class ArtWindow extends StatelessWidget {
 
   final ArtViewModel viewModel;
 
-  /// Makes the window's ♥ functional when shown inside the desktop drawer;
-  /// decorative (null) elsewhere.
+  /// Optional close action for the desktop companion drawer.
   final VoidCallback? onClose;
 
   /// Stubbed in tests; null uses the real gallery/file picker.
@@ -165,13 +165,11 @@ class _PreviewPane extends StatelessWidget {
                 height: 160,
                 child: scene.isEmpty
                     ? Center(
-                        child: Text(
-                          MoodCatalog.byId(viewModel.previewMoodId).kaomoji,
+                        child: MoodBadge(
+                          mood: MoodCatalog.byId(viewModel.previewMoodId),
+                          size: 32,
+                          textStyle: AppTextStyles.heading,
                           key: const Key('art-preview-fallback'),
-                          textAlign: TextAlign.center,
-                          style: AppTextStyles.kaomojiMedium.copyWith(
-                            color: colors.chromeAlt,
-                          ),
                         ),
                       )
                     : ArtSceneView(scene: scene),
@@ -183,7 +181,7 @@ class _PreviewPane extends StatelessWidget {
             Text(
               AppStrings.artPreviewNoScene,
               textAlign: TextAlign.center,
-              style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+              style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
             ),
           ],
           const SizedBox(height: 10),
@@ -276,14 +274,14 @@ class _SlotSection extends StatelessWidget {
         ),
         Text(
           artSlotHint(slot),
-          style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+          style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
         ),
         const SizedBox(height: 6),
         if (layers.isEmpty)
           Text(
             AppStrings.artSlotEmpty,
             key: Key('art-empty-${slot.name}'),
-            style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+            style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
           )
         else
           Column(
@@ -368,19 +366,19 @@ class _LayerRow extends StatelessWidget {
             ),
           ),
           WinGlyphButton(
-            glyph: '▲',
+            icon: Icons.keyboard_arrow_up_rounded,
             tooltip: AppStrings.artMoveUpTooltip,
             onTap: canMoveUp ? () => onMove(-1) : null,
           ),
           const SizedBox(width: 4),
           WinGlyphButton(
-            glyph: '▼',
+            icon: Icons.keyboard_arrow_down_rounded,
             tooltip: AppStrings.artMoveDownTooltip,
             onTap: canMoveDown ? () => onMove(1) : null,
           ),
           const SizedBox(width: 4),
           WinGlyphButton(
-            glyph: '✎',
+            icon: Icons.edit_rounded,
             tooltip: AppStrings.artEditTooltip,
             onTap: onEdit,
           ),

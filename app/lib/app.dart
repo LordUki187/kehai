@@ -22,8 +22,7 @@ class CouplesApp extends StatelessWidget {
       navigatorKey: kehaiNavigatorKey,
       title: AppStrings.appName,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(),
-      darkTheme: AppTheme.dark(),
+      theme: AppTheme.dark(),
       // Desktop hides the OS title bar (see DesktopWindowService), so every
       // screen — dialogs included — sits inside our own window chrome.
       // The chrome lives above the Navigator, i.e. above its Overlay — but
@@ -47,8 +46,8 @@ class CouplesApp extends StatelessWidget {
 
 /// Our replacement for the native frame, in both window states.
 ///
-/// Expanded: the [KehaiTitleBar] strip, a 2px ink border so the undecorated
-/// window still has an edge, and invisible drag-to-resize margins (a
+/// Expanded: the [KehaiTitleBar] strip, a subtle border for the undecorated
+/// window, and invisible drag-to-resize margins (a
 /// frameless window has no resize borders of its own).
 ///
 /// Mini: none of that. The little card paints its own frame, is not
@@ -72,7 +71,8 @@ class _DesktopWindowChrome extends StatelessWidget {
           // MouseRegion sits directly around it rather than inside
           // MiniPartnerWindow itself.
           return MouseRegion(
-            onEnter: (_) => DesktopWindowService.instance.oledCare.onHoverEnter(),
+            onEnter: (_) =>
+                DesktopWindowService.instance.oledCare.onHoverEnter(),
             onExit: (_) => DesktopWindowService.instance.oledCare.onHoverExit(),
             child: child,
           );
@@ -81,7 +81,7 @@ class _DesktopWindowChrome extends StatelessWidget {
           child: Container(
             decoration: BoxDecoration(
               color: colors.bg,
-              border: Border.all(color: colors.ink, width: 2),
+              border: Border.all(color: colors.border),
             ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,

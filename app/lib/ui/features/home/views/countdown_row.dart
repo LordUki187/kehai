@@ -6,8 +6,8 @@ import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/widgets/bevel_box.dart';
 
-/// One row in the countdowns list: title (+ optional decorative kaomoji),
-/// the friendly date, and the big pixel day-count ("in 42 days" /
+/// One row in the countdowns list: title (+ optional decorative symbol),
+/// the friendly date, and the day-count ("in 42 days" /
 /// "today!! ✧" / "42 days ago"). [highlighted] paints the row in the
 /// accent color for the nearest upcoming countdown.
 class CountdownRow extends StatelessWidget {

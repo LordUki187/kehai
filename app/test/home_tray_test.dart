@@ -10,7 +10,6 @@ import 'package:couples_app/ui/features/home/views/home_tray.dart';
 import 'package:couples_app/ui/features/home/views/my_mood_window.dart';
 
 import 'support/home_sections_stub.dart';
-import 'support/pixel_fonts.dart';
 
 /// These tests all pump `HomeBody` at desktop sizes (the tray/drawer), where
 /// [HomeColumn] — the only layout that reads/writes prefs — never mounts, so
@@ -42,7 +41,7 @@ Future<void> pumpTray(
 
   await tester.pumpWidget(
     MaterialApp(
-      theme: AppTheme.light(),
+      theme: AppTheme.dark(),
       home: Builder(
         builder: (context) => MediaQuery(
           data: MediaQuery.of(context)
@@ -79,7 +78,6 @@ Future<void> openGridSection(WidgetTester tester, String suffix) async {
 
 void main() {
   // Text metrics matter for the "does it fit" test below.
-  setUpAll(loadPixelFonts);
 
   testWidgets('a primary tray button slides its drawer up, and closes it '
       'again', (tester) async {
@@ -322,7 +320,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
+        theme: AppTheme.dark(),
         home: Scaffold(
           body: HomeBody(
             desktop: true,
@@ -359,7 +357,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
+        theme: AppTheme.dark(),
         home: Scaffold(
           body: HomeBody(sections: stubSections(), desktop: true, prefs: prefs),
         ),

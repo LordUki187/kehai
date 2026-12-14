@@ -8,11 +8,8 @@ import 'package:couples_app/domain/calendar_math.dart' show monthLabel;
 import 'package:couples_app/ui/features/calendar/calendar_window.dart';
 
 import 'support/fake_event_repository.dart';
-import 'support/pixel_fonts.dart';
 
 void main() {
-  setUpAll(loadPixelFonts);
-
   final now = DateTime(2026, 8, 23); // a Sunday
 
   Future<CalendarViewModel> pumpCalendar(
@@ -35,12 +32,14 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
+        theme: AppTheme.dark(),
         home: Scaffold(
           // Real usage always scrolls a RetroWindow section (see
           // HomeColumn/CompanionHome) — match that so the grid's natural
           // height doesn't overflow the test surface.
-          body: SingleChildScrollView(child: CalendarWindow(viewModel: viewModel)),
+          body: SingleChildScrollView(
+            child: CalendarWindow(viewModel: viewModel),
+          ),
         ),
       ),
     );

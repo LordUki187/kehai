@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -36,7 +37,7 @@ void main() {
       AppScope(
         controller: controller,
         child: MaterialApp(
-          theme: AppTheme.light(),
+          theme: AppTheme.dark(),
           home: Scaffold(
             body: KehaiTitleBar(
               onMinimize: onMinimize,
@@ -52,9 +53,7 @@ void main() {
     );
   }
 
-  testWidgets('wears the app name and real ★ / ♥\uFE0E window controls', (
-    tester,
-  ) async {
+  testWidgets('wears the app name and modern window controls', (tester) async {
     var minimized = 0;
     var closed = 0;
     await pumpBar(
@@ -66,8 +65,8 @@ void main() {
 
     expect(find.text(AppStrings.appName), findsOneWidget);
 
-    await tester.tap(find.text('★'));
-    await tester.tap(find.text('♥\uFE0E'));
+    await tester.tap(find.byIcon(Icons.remove_rounded));
+    await tester.tap(find.byIcon(Icons.close_rounded));
     await tester.pump();
 
     expect(minimized, 1);
@@ -91,7 +90,7 @@ void main() {
     expect(drags, 1);
 
     // The window controls are not part of the drag region.
-    await tester.drag(find.text('♥\uFE0E'), const Offset(40, 20));
+    await tester.drag(find.byIcon(Icons.close_rounded), const Offset(40, 20));
     await tester.pump();
     expect(drags, 1);
 
@@ -103,7 +102,7 @@ void main() {
     expect(maximizeToggles, 1);
   });
 
-  testWidgets('the ✦ pin toggles always-on-top', (tester) async {
+  testWidgets('the pin toggles always-on-top', (tester) async {
     final pinned = ValueNotifier<bool>(false);
     addTearDown(pinned.dispose);
     var toggles = 0;
@@ -113,7 +112,7 @@ void main() {
       pin: AlwaysOnTopPin(pinned: pinned, onToggle: () => toggles++),
     );
 
-    await tester.tap(find.text('✦'));
+    await tester.tap(find.byIcon(Icons.push_pin_outlined));
     await tester.pump();
     expect(toggles, 1);
 
@@ -134,21 +133,29 @@ void main() {
     expect(find.text(AppStrings.logOut), findsOneWidget);
   });
 
-  testWidgets('the ✧ sharing button only appears once home, opens the sharing '
+  testWidgets('the sharing button only appears once home, opens the sharing '
       'window, and reflects the toggle live', (tester) async {
+    const presenceChannel = MethodChannel('app.kehai/presence');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(presenceChannel, (_) async => null);
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(presenceChannel, null),
+    );
+
     await pumpBar(tester, pin: null);
-    expect(find.text('✧'), findsNothing);
+    expect(find.byIcon(Icons.tune_rounded), findsNothing);
 
     controller.stage = AppStage.home;
     controller.notifyListeners();
     await tester.pump();
-    expect(find.text('✧'), findsOneWidget);
+    expect(find.byIcon(Icons.tune_rounded), findsOneWidget);
     expect(
       find.byTooltip(AppStrings.sharingSettingsTooltipOff),
       findsOneWidget,
     );
 
-    await tester.tap(find.text('✧'));
+    await tester.tap(find.byIcon(Icons.tune_rounded));
     await tester.pumpAndSettle();
     expect(find.text(AppStrings.sharingSettingsTitle), findsOneWidget);
     expect(find.text(AppStrings.shareFocusedAppTitle), findsOneWidget);

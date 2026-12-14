@@ -9,7 +9,7 @@ import '../../../core/widgets/bevel_box.dart';
 import '../../../core/widgets/pixel_button.dart';
 import '../../../core/widgets/retro_window.dart';
 
-/// The result of the countdown add/edit dialog — title/date/kaomoji, ready
+/// The result of the countdown add/edit dialog — title/date/symbol, ready
 /// to hand straight to [CountdownsViewModel.addCountdown]/`updateCountdown`.
 class CountdownDraft {
   const CountdownDraft({

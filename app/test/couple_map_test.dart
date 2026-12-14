@@ -8,14 +8,10 @@ import 'package:couples_app/ui/core/theme/app_theme.dart';
 import 'package:couples_app/ui/core/widgets/pixel_heart_pin.dart';
 import 'package:couples_app/ui/features/location/views/couple_map.dart';
 
-import 'support/pixel_fonts.dart';
-
 /// The map builds against the real tile layer; nothing here waits on an
 /// actual tile, so no network is involved. What it does check is the parts
 /// we own: a pin per person, the freshness chip, and OSM's attribution.
 void main() {
-  setUpAll(loadPixelFonts);
-
   LocationPoint point({
     required String userId,
     double lat = 52.2297,
@@ -36,7 +32,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
+        theme: AppTheme.dark(),
         home: Scaffold(body: CoupleMap(people: people)),
       ),
     );

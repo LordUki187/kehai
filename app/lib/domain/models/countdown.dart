@@ -21,7 +21,7 @@ class Countdown {
   /// `lib/domain/day_math.dart`).
   final DateTime date;
 
-  /// Optional decorative kaomoji shown next to the title, e.g. "✈" or
+  /// Optional decorative symbol shown next to the title, e.g. "✈" or
   /// "(๑˃ᴗ˂)ﻭ".
   final String kaomoji;
 

@@ -12,8 +12,6 @@ import 'package:couples_app/ui/core/theme/app_theme.dart';
 import 'package:couples_app/ui/core/widgets/pixel_heart.dart';
 import 'package:couples_app/ui/features/home/views/mini_partner_window.dart';
 
-import 'support/pixel_fonts.dart';
-
 PartnerStatus _status(String moodId) => PartnerStatus(
   userId: 'them',
   moodId: moodId,
@@ -23,8 +21,6 @@ PartnerStatus _status(String moodId) => PartnerStatus(
 );
 
 void main() {
-  setUpAll(loadPixelFonts);
-
   Future<void> pumpCard(
     WidgetTester tester, {
     PartnerStatus? status,
@@ -47,7 +43,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light(),
+        theme: AppTheme.dark(),
         home: Scaffold(
           backgroundColor: Colors.transparent,
           body: MiniPartnerWindow(
@@ -70,13 +66,13 @@ void main() {
     );
   }
 
-  testWidgets('shows the mood kaomoji large, and who it belongs to', (
+  testWidgets('shows the mood badge large, and who it belongs to', (
     tester,
   ) async {
     await pumpCard(tester, status: _status('sleepy'));
 
     final sleepy = MoodCatalog.byId('sleepy');
-    expect(find.text(sleepy.kaomoji), findsOneWidget);
+    expect(find.byIcon(sleepy.icon), findsOneWidget);
     expect(find.text('mati'), findsOneWidget);
     // The card is a glance, not a screen: the note stays in the panel.
     expect(find.textContaining('a note nobody reads'), findsNothing);
@@ -88,13 +84,13 @@ void main() {
   ) async {
     await pumpCard(tester, status: _status('happy'));
 
-    // The kaomoji lives inside its own widget with its own slot, so swapping
+    // The mood lives inside its own widget with its own slot, so swapping
     // in character art doesn't reflow the card around it.
     expect(find.byType(PartnerPortrait), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(PartnerPortrait),
-        matching: find.text(MoodCatalog.byId('happy').kaomoji),
+        matching: find.byIcon(MoodCatalog.byId('happy').icon),
       ),
       findsOneWidget,
     );
@@ -119,7 +115,11 @@ void main() {
   ) async {
     await pumpCard(tester, status: _status('cozy'));
 
-    expect(find.text(MoodCatalog.byId('cozy').label), findsOneWidget);
+    expect(find.byKey(const Key('mini-mood-line')), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.byKey(const Key('mini-mood-line'))).data,
+      MoodCatalog.byId('cozy').label,
+    );
   });
 
   testWidgets('says so plainly when there is nobody to show yet', (
@@ -193,7 +193,7 @@ void main() {
       expect((cardBox.decoration as BoxDecoration).color, isNotNull);
     });
 
-    testWidgets('the kaomoji gets a legibility halo so it reads on any '
+    testWidgets('the mood gets a legibility halo so it reads on any '
         'desktop background', (tester) async {
       await pumpCard(
         tester,
@@ -201,14 +201,14 @@ void main() {
         transparentCorners: true,
       );
 
-      final kaomoji = tester.widget<Text>(
+      final mood = tester.widget<Icon>(
         find.descendant(
           of: find.byType(PartnerPortrait),
-          matching: find.text(MoodCatalog.byId('happy').kaomoji),
+          matching: find.byIcon(MoodCatalog.byId('happy').icon),
         ),
       );
-      expect(kaomoji.style?.shadows, isNotNull);
-      expect(kaomoji.style!.shadows!, isNotEmpty);
+      expect(mood.shadows, isNotNull);
+      expect(mood.shadows!, isNotEmpty);
     });
 
     testWidgets('no halo when the card has its own opaque background', (
@@ -216,13 +216,13 @@ void main() {
     ) async {
       await pumpCard(tester, status: _status('happy'));
 
-      final kaomoji = tester.widget<Text>(
+      final mood = tester.widget<Icon>(
         find.descendant(
           of: find.byType(PartnerPortrait),
-          matching: find.text(MoodCatalog.byId('happy').kaomoji),
+          matching: find.byIcon(MoodCatalog.byId('happy').icon),
         ),
       );
-      expect(kaomoji.style?.shadows, isNull);
+      expect(mood.shadows, isNull);
     });
   });
 
@@ -359,10 +359,7 @@ void main() {
       );
 
       expect(find.byKey(const Key('mini-ping-line')), findsOneWidget);
-      expect(
-        find.textContaining("they're thinking of you"),
-        findsOneWidget,
-      );
+      expect(find.textContaining("they're thinking of you"), findsOneWidget);
       expect(find.textContaining('Cornfield Chase'), findsNothing);
       expect(tester.takeException(), isNull);
     });

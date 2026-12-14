@@ -350,7 +350,7 @@ class _CollapsedSectionStrip extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 44),
               decoration: BoxDecoration(
                 color: colors.chrome,
-                border: Border.all(color: colors.ink, width: 2),
+                border: Border.all(color: colors.border),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               child: Row(
@@ -409,7 +409,7 @@ class _PortalEntryStrip extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 44),
               decoration: BoxDecoration(
                 color: colors.chrome,
-                border: Border.all(color: colors.ink, width: 2),
+                border: Border.all(color: colors.border),
               ),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
               child: Row(

@@ -4,7 +4,7 @@ import 'dart:ui' show Offset;
 
 /// OLED burn-in protection for the always-there mini card
 /// (kb/platform-desktop.md): sitting still hour after hour, a static
-/// pastel rectangle is exactly the shape OLED burn-in loves. Two
+/// dark rectangle is exactly the shape OLED burn-in loves. Two
 /// independent countermeasures, both gated on the same "oled care" tray
 /// checkbox ([PrefsService.oledCareEnabled] — off by default) and both only
 /// active while the window is actually the mini card:

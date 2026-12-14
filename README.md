@@ -2,21 +2,21 @@
 
 > *kehai (気配): the sense that someone is present — before you see or hear them.*
 >
-> **czuję, że tam jesteś (´-ω-`) ♡**
+> **czuję, że tam jesteś ♡**
 
 [![release](https://img.shields.io/github/v/release/Nexenek/kehai?color=b24d89&labelColor=362d3b)](https://github.com/Nexenek/kehai/releases/latest)
 [![license](https://img.shields.io/badge/license-MIT-b24d89?labelColor=362d3b)](LICENSE)
 ![platforms](https://img.shields.io/badge/android%20·%20windows%20·%20linux-af87ba?label=runs%20on&labelColor=362d3b)
 
-A self-hosted little world for two. Kehai is a private couples app — built for long-distance, lovely for any couple — that runs entirely on your own server and makes two people feel close all day: not through more messages, but through ambient signs of each other. What they're listening to. Whether they're at their computer or asleep. Their mood as a kaomoji. A doodle that appears on your screen because they were thinking of you.
+A self-hosted little world for two. Kehai is a private couples app — built for long-distance, lovely for any couple — that runs entirely on your own server and makes two people feel close all day: not through more messages, but through ambient signs of each other. What they're listening to. Whether they're at their computer or asleep. Their mood as a simple icon and label. A doodle that appears on your screen because they were thinking of you.
 
-Y2K pastel-pixel aesthetic — chunky retro windows, pixel fonts, soft pinks and lavenders, kaomoji everywhere.
+Ambient dark aesthetic — rounded cards, muted plum surfaces, dusty rose and lavender accents, clean system typography, and a painted pixel heart.
 
 ![the desktop, spread wide](docs/screenshots/desktop-spread.png)
 
 ## The little window
 
-On desktop, Kehai mostly lives as a tiny always-there card in the corner of your screen: their mood as a kaomoji, what they're listening to, a pixel heart beating at their **real pulse** (from their watch, if they share it), and a ♥ to tap when you're thinking of them. Click it and the whole pastel desktop above unfolds.
+On desktop, Kehai mostly lives as a tiny always-there card in the corner of your screen: their mood as an icon and label, what they're listening to, a pixel heart beating at their **real pulse** (from their watch, if they share it), and a ♥ to tap when you're thinking of them. Click it and the whole dark desktop above unfolds.
 
 ![the mini card](docs/screenshots/mini-card.png)
 
@@ -24,7 +24,7 @@ On desktop, Kehai mostly lives as a tiny always-there card in the corner of your
 
 - **Presence, gently** — on their phone / at their computer / away / probably asleep zzZ; now-playing from Spotify & friends (Windows, Linux, Android); which app they're in ("coding", "scrolling tiktok") — every signal an explicit opt-in, off by default
 - **Smartwatch vitals** — steps today and a heart that beats at their actual BPM, via Health Connect
-- **Moods** — kaomoji statuses with little notes, dropped as beads into a shared **mood jar** you can tip out together
+- **Moods** — icon statuses with little notes, dropped as beads into a shared **mood jar** you can tip out together
 - **The portal** — a video window between your homes: a drawn pixel curtain by default (camera provably *off* — watch your OS camera light), knock, and it opens only when both of you say so. Peer-to-peer, end-to-end encrypted, optional self-hosted TURN relay
 - **Location** — built-in sharing or OwnTracks, with an honest ghost mode; distance-apart on a map
 - **Together things** — a shared pet you both look after (it never dies, and it keeps a little story of everything you did), thumb-kiss (touch the same spot, feel a buzz), doodles onto each other's screens, photo instants, a daily question with a blind reveal (120 handwritten), calendar, countdowns, sticky notes, a freeform corkboard, shared files

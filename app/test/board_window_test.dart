@@ -67,7 +67,7 @@ BoardItem _sticker(
 Future<void> _pump(WidgetTester tester, BoardViewModel viewModel) {
   return tester.pumpWidget(
     MaterialApp(
-      theme: AppTheme.light(),
+      theme: AppTheme.dark(),
       home: Scaffold(
         body: SizedBox(width: 400, child: BoardWindow(viewModel: viewModel)),
       ),

@@ -6,7 +6,7 @@ import 'package:couples_app/ui/core/theme/app_colors.dart';
 import 'package:couples_app/ui/features/pet/pet_painter.dart';
 import 'package:couples_app/ui/features/pet/pet_state.dart';
 
-const _colors = AppColors.light;
+const _colors = AppColors.dark;
 
 List<Color?> _cells({
   PetVariant variant = PetVariant.blob,

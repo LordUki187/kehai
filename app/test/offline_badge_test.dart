@@ -24,7 +24,7 @@ void main() {
           matching: find.byType(Container),
         ),
       );
-      expect(dot.color, AppColors.light.warn);
+      expect(dot.color, AppColors.dark.warn);
 
       final size = tester.getSize(
         find.descendant(

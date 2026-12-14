@@ -91,7 +91,7 @@ class ArtConditions {
   /// an older/newer app version may have written, and that PocketBase hands
   /// back as either a decoded `Map` or (depending on the field/SDK path) a
   /// JSON `String`. It must never throw: the partner window falling back to
-  /// a kaomoji is a bad day, an exception in the portrait is a broken app.
+  /// a mood badge is a bad day, an exception in the portrait is a broken app.
   /// Anything it can't make sense of becomes [any].
   factory ArtConditions.fromJson(Object? raw) {
     Object? value = raw;
@@ -320,7 +320,7 @@ bool _breaksTie(ArtLayer candidate, ArtLayer current) {
 /// the couple has no art yet, or when nothing in the `base` slot fits the
 /// partner's current state. A scene without a base pose is a floating
 /// hoodie and a pair of eyes, so "no base" means "no scene": the caller
-/// falls back to the mood kaomoji, which is always honest.
+/// falls back to the mood badge, which is always honest.
 List<ArtLayer> resolveArtScene(
   List<ArtLayer> layers, {
   String? moodId,

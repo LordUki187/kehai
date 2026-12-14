@@ -56,7 +56,7 @@ Future<void> _pumpWindow(
 }) async {
   await tester.pumpWidget(
     MaterialApp(
-      theme: AppTheme.light(),
+      theme: AppTheme.dark(),
       home: Scaffold(
         body: MediaQuery(
           data: MediaQueryData(disableAnimations: disableAnimations),
@@ -191,7 +191,7 @@ void main() {
         outfit: PetOutfit.none,
         expression: PetExpression.happy,
         blushing: true,
-        colors: AppColors.light,
+        colors: AppColors.dark,
       ),
     );
 

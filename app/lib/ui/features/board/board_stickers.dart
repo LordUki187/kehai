@@ -1,12 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-/// A curated board sticker: a single glyph/kaomoji token plus a spoken
-/// label (for the picker's accessibility semantics — never rely on the
-/// glyph alone, per design-language.md's accessibility floor). Hearts carry
-/// the ︎ text-presentation selector per the app_strings/mood.dart FE0E
-/// convention (see e.g. AppStrings.trayOpen's heart and MoodCatalog's happy
-/// kaomoji) — star/flower/sparkle/music-note don't need it, same as their
-/// existing bare usage elsewhere in the app.
+/// A curated board sticker with a spoken accessibility label.
 @immutable
 class BoardSticker {
   const BoardSticker(this.glyph, this.label);
@@ -15,9 +9,7 @@ class BoardSticker {
   final String label;
 }
 
-/// The small starter set offered by the sticker mini-picker (brief:
-/// "large glyphs/kaomoji from a small curated picker — hearts, stars,
-/// kaomoji, flowers"). Order is the order they appear in the picker grid.
+/// The starter set offered by the sticker mini-picker.
 class BoardStickerCatalog {
   const BoardStickerCatalog._();
 
@@ -26,9 +18,9 @@ class BoardStickerCatalog {
     BoardSticker('★', 'star'),
     BoardSticker('✿', 'flower'),
     BoardSticker('✧', 'sparkle'),
-    BoardSticker('(｡♥︎‿♥︎｡)', 'heart eyes'),
-    BoardSticker('ヾ(＾-＾)ノ', 'excited'),
-    BoardSticker('(´｡• ᵕ •｡`)', 'happy'),
+    BoardSticker('☾', 'moon'),
+    BoardSticker('✈', 'trip'),
+    BoardSticker('☕', 'coffee'),
     BoardSticker('♪', 'music note'),
   ];
 }

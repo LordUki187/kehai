@@ -238,7 +238,7 @@ class _AddArtLayerContentState extends State<_AddArtLayerContent> {
                       ? Center(
                           child: Text(
                             '✎',
-                            style: AppTextStyles.kaomojiLarge.copyWith(
+                            style: AppTextStyles.symbolLarge.copyWith(
                               color: colors.chromeAlt,
                             ),
                           ),
@@ -399,7 +399,7 @@ class _EditArtLayerContentState extends State<_EditArtLayerContent> {
             const SizedBox(height: 6),
             Text(
               AppStrings.artAnyHint,
-              style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+              style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
             ),
           ],
         ),
@@ -511,7 +511,7 @@ class ArtConditionEditor extends StatelessWidget {
         const SizedBox(height: 6),
         Text(
           AppStrings.artAnyHint,
-          style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+          style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
         ),
         const SizedBox(height: 10),
         ArtTickChip(
@@ -524,7 +524,7 @@ class ArtConditionEditor extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           AppStrings.artDefaultHint,
-          style: AppTextStyles.caption.copyWith(color: colors.chromeAlt),
+          style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
         ),
       ],
     );

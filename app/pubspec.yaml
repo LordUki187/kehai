@@ -124,7 +124,6 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/fonts/
     # Tray icons (tool/generate_tray_icon.py): GTK takes the PNG, Windows
     # needs the .ico. tray_manager resolves these paths inside flutter_assets.
     - assets/tray/
@@ -138,22 +137,6 @@ flutter:
     # PNG is Linux's, set at runtime via windowManager.setIcon() in
     # DesktopWindowService.bootstrap().
     - assets/icons/
-
-  # TODO(fonts): design-language.md specifies Public Pixel (GGBotNet, CC0)
-  # for UI chrome and LanaPixel (OpenGameArt) for body text. Both downloads
-  # were blocked in this environment (itch.io requires auth to grab the zip;
-  # the OpenGameArt direct link 404s). Falling back to Google Fonts
-  # "Pixelify Sans" (display / chrome) and "VT323" (body / dense text),
-  # both bundled locally as static assets (no CDN calls). Swap the two
-  # files in assets/fonts/ and the family names below for the real fonts
-  # when they can be downloaded from a machine with browser access.
-  fonts:
-    - family: PixelifySans
-      fonts:
-        - asset: assets/fonts/PixelifySans-Regular.ttf
-    - family: VT323
-      fonts:
-        - asset: assets/fonts/VT323-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -18,8 +18,7 @@ class CountdownsWindow extends StatelessWidget {
 
   final CountdownsViewModel viewModel;
 
-  /// Makes the window's ♥ functional when it's shown inside the desktop
-  /// companion drawer; decorative (null) in the other layouts.
+  /// Optional close action for the desktop companion drawer.
   final VoidCallback? onClose;
 
   void _openDialog(BuildContext context, {Countdown? existing}) {
@@ -91,7 +90,7 @@ class CountdownsWindow extends StatelessWidget {
             alignment: Alignment.centerRight,
             child: PixelButton(
               primary: true,
-              icon: Icons.favorite,
+              icon: Icons.add,
               label: AppStrings.addCountdown,
               onPressed: () => _openDialog(context),
             ),

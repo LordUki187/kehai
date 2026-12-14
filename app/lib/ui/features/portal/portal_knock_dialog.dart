@@ -66,7 +66,10 @@ class _PortalKnockDialogState extends State<_PortalKnockDialog> {
     final colors = context.colors;
     return Dialog(
       backgroundColor: colors.surface,
-      shape: Border.all(color: colors.ink, width: 2),
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(18),
+        side: BorderSide(color: colors.border),
+      ),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 16),
         child: Column(

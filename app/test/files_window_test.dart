@@ -42,7 +42,7 @@ SharedFile _file({
 Future<void> _pump(WidgetTester tester, FilesViewModel viewModel) {
   return tester.pumpWidget(
     MaterialApp(
-      theme: AppTheme.light(),
+      theme: AppTheme.dark(),
       home: Scaffold(
         body: SizedBox(width: 400, child: FilesWindow(viewModel: viewModel)),
       ),
