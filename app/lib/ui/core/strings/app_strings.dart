@@ -223,8 +223,10 @@ class AppStrings {
   static const sendDoodleTooltip = 'send a doodle ✎';
   static const drawBackButton = 'draw back ✎';
   static const deleteDoodleTooltip = 'delete this doodle';
+  static const doodleBrushSizeLabel = 'brush size';
   static const brushSmallTooltip = 'small brush';
-  static const brushBigTooltip = 'big brush';
+  static const brushMediumTooltip = 'medium brush';
+  static const brushLargeTooltip = 'large brush';
   static String fromThemCaption(String relative) => 'from them · $relative';
   static String youSentCaption(String relative) => 'you sent · $relative';
 

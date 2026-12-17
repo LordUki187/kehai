@@ -12,6 +12,8 @@ import 'doodle_canvas.dart';
 import 'doodle_canvas_state.dart';
 import 'doodle_png_export.dart';
 
+const _defaultDoodleColor = Color(0xFF362D3B);
+
 /// Shows the RetroWindow-styled "draw something for them ♡" canvas dialog.
 ///
 /// [onSend] does the actual upload — the dialog only knows how to turn
@@ -50,12 +52,11 @@ class _DoodleCanvasDialogContent extends StatefulWidget {
 class _DoodleCanvasDialogContentState
     extends State<_DoodleCanvasDialogContent> {
   static const _brushSmall = 4.0;
-  static const _brushBig = 10.0;
+  static const _brushMedium = 8.0;
+  static const _brushLarge = 16.0;
 
   late final DoodleCanvasState _state = DoodleCanvasState(
-    color: const Color(
-      0xFF362D3B,
-    ), // AppColors.dark.ink — a sane default regardless of theme.
+    color: _defaultDoodleColor,
     brushWidth: _brushSmall,
   );
 
@@ -89,13 +90,28 @@ class _DoodleCanvasDialogContentState
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    final swatches = <Color>[
-      colors.ink,
-      colors.accent,
-      colors.accent2,
-      colors.mint,
-      colors.sky,
-      colors.warn,
+    final swatches = <({Color color, String label})>[
+      (color: _defaultDoodleColor, label: 'deep plum'),
+      (color: colors.accent, label: 'dusty rose'),
+      (color: const Color(0xFFA64F70), label: 'dark rose'),
+      (color: colors.accent2, label: 'lavender'),
+      (color: colors.warn, label: 'warm red'),
+      (color: colors.mint, label: 'mint'),
+      (color: const Color(0xFF417A64), label: 'forest'),
+      (color: colors.sky, label: 'sky'),
+      (color: const Color(0xFF46749C), label: 'ocean'),
+      (color: const Color(0xFFD88F6A), label: 'peach'),
+      (color: const Color(0xFFC39A3B), label: 'golden yellow'),
+      (color: colors.ink, label: 'paper white'),
+    ];
+    final brushes = <({double width, double diameter, String tooltip})>[
+      (width: _brushSmall, diameter: 4, tooltip: AppStrings.brushSmallTooltip),
+      (
+        width: _brushMedium,
+        diameter: 8,
+        tooltip: AppStrings.brushMediumTooltip,
+      ),
+      (width: _brushLarge, diameter: 16, tooltip: AppStrings.brushLargeTooltip),
     ];
 
     return RetroWindow(
@@ -115,32 +131,39 @@ class _DoodleCanvasDialogContentState
               ),
             ),
             const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                for (final swatch in swatches)
+                  _ColorSwatch(
+                    key: Key('doodle-color-${swatch.label}'),
+                    color: swatch.color,
+                    label: swatch.label,
+                    selected: _state.color == swatch.color,
+                    onTap: () => _state.setColor(swatch.color),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 12),
             Row(
               children: [
-                for (final swatch in swatches) ...[
-                  _ColorSwatch(
-                    color: swatch,
-                    selected: _state.color == swatch,
-                    onTap: () => _state.setColor(swatch),
+                Text(
+                  AppStrings.doodleBrushSizeLabel,
+                  style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
+                ),
+                const Spacer(),
+                for (final brush in brushes) ...[
+                  _BrushDot(
+                    key: Key('doodle-brush-${brush.width.toInt()}'),
+                    diameter: brush.diameter,
+                    tooltip: brush.tooltip,
+                    selected: _state.brushWidth == brush.width,
+                    color: colors.ink,
+                    onTap: () => _state.setBrushWidth(brush.width),
                   ),
                   const SizedBox(width: 6),
                 ],
-                const Spacer(),
-                _BrushDot(
-                  diameter: 8,
-                  tooltip: AppStrings.brushSmallTooltip,
-                  selected: _state.brushWidth == _brushSmall,
-                  color: colors.ink,
-                  onTap: () => _state.setBrushWidth(_brushSmall),
-                ),
-                const SizedBox(width: 6),
-                _BrushDot(
-                  diameter: 16,
-                  tooltip: AppStrings.brushBigTooltip,
-                  selected: _state.brushWidth == _brushBig,
-                  color: colors.ink,
-                  onTap: () => _state.setBrushWidth(_brushBig),
-                ),
               ],
             ),
             const SizedBox(height: 12),
@@ -185,30 +208,54 @@ class _DoodleCanvasDialogContentState
 
 class _ColorSwatch extends StatelessWidget {
   const _ColorSwatch({
+    super.key,
     required this.color,
+    required this.label,
     required this.selected,
     required this.onTap,
   });
 
   final Color color;
+  final String label;
   final bool selected;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: MouseRegion(
-        cursor: SystemMouseCursors.click,
-        child: Semantics(
-          button: true,
-          selected: selected,
-          child: BevelBox(
-            color: color,
-            style: selected ? BevelStyle.sunken : BevelStyle.raised,
-            thickness: selected ? 2 : 1,
-            padding: const EdgeInsets.all(8),
-            child: const SizedBox(width: 14, height: 14),
+    final checkColor =
+        ThemeData.estimateBrightnessForColor(color) == Brightness.dark
+        ? Colors.white
+        : _defaultDoodleColor;
+    return Tooltip(
+      message: label,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: MouseRegion(
+          cursor: SystemMouseCursors.click,
+          child: Semantics(
+            button: true,
+            selected: selected,
+            label: label,
+            child: SizedBox(
+              width: 44,
+              height: 44,
+              child: Center(
+                child: BevelBox(
+                  color: color,
+                  style: selected ? BevelStyle.sunken : BevelStyle.raised,
+                  thickness: selected ? 2 : 1,
+                  padding: const EdgeInsets.all(4),
+                  child: SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: selected
+                        ? Icon(Icons.check_rounded, size: 18, color: checkColor)
+                        : null,
+                  ),
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -218,6 +265,7 @@ class _ColorSwatch extends StatelessWidget {
 
 class _BrushDot extends StatelessWidget {
   const _BrushDot({
+    super.key,
     required this.diameter,
     required this.tooltip,
     required this.selected,
@@ -237,6 +285,7 @@ class _BrushDot extends StatelessWidget {
     return Tooltip(
       message: tooltip,
       child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: MouseRegion(
           cursor: SystemMouseCursors.click,
@@ -244,17 +293,27 @@ class _BrushDot extends StatelessWidget {
             button: true,
             selected: selected,
             label: tooltip,
-            child: BevelBox(
-              color: selected ? colors.chrome : colors.surface,
-              style: selected ? BevelStyle.sunken : BevelStyle.raised,
-              padding: const EdgeInsets.all(6),
+            child: SizedBox(
+              width: 44,
+              height: 44,
               child: Center(
-                child: Container(
-                  width: diameter,
-                  height: diameter,
-                  decoration: BoxDecoration(
-                    color: color,
-                    shape: BoxShape.circle,
+                child: BevelBox(
+                  color: selected ? colors.chrome : colors.surface,
+                  style: selected ? BevelStyle.sunken : BevelStyle.raised,
+                  padding: const EdgeInsets.all(6),
+                  child: SizedBox(
+                    width: 24,
+                    height: 24,
+                    child: Center(
+                      child: Container(
+                        width: diameter,
+                        height: diameter,
+                        decoration: BoxDecoration(
+                          color: color,
+                          shape: BoxShape.circle,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
