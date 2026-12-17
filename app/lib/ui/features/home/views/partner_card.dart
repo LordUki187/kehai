@@ -350,8 +350,8 @@ class _DoodleAffordance extends StatelessWidget {
   }
 }
 
-/// The partner's most recent doodle: a pixel-crisp thumbnail in a sunken
-/// frame, "from them · X ago" caption, and a "draw back" button.
+/// The partner's most recent doodle: a full-width, pixel-crisp drawing in a
+/// sunken frame, with its "from them · X ago" caption and "draw back" button.
 class _PartnerDoodle extends StatelessWidget {
   const _PartnerDoodle({required this.doodle, this.onDrawBack});
 
@@ -361,41 +361,41 @@ class _PartnerDoodle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colors = context.colors;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
         BevelBox(
           style: BevelStyle.sunken,
           padding: const EdgeInsets.all(4),
-          child: Image.network(
-            doodle.imageUrl,
-            width: 140,
-            height: 140,
-            fit: BoxFit.contain,
-            filterQuality: FilterQuality.none,
-            errorBuilder: (context, error, stack) =>
-                const SizedBox(width: 140, height: 140),
+          child: AspectRatio(
+            aspectRatio: 1,
+            child: Image.network(
+              doodle.imageUrl,
+              key: const Key('partner-doodle-image'),
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.none,
+              errorBuilder: (context, error, stack) => const SizedBox.expand(),
+            ),
           ),
         ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
+        const SizedBox(height: 8),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
                 AppStrings.fromThemCaption(relativeTime(doodle.created)),
                 style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
               ),
-              if (onDrawBack != null) ...[
-                const SizedBox(height: 8),
-                PixelButton(
-                  label: AppStrings.drawBackButton,
-                  onPressed: onDrawBack,
-                ),
-              ],
+            ),
+            if (onDrawBack != null) ...[
+              const SizedBox(width: 8),
+              PixelButton(
+                label: AppStrings.drawBackButton,
+                onPressed: onDrawBack,
+              ),
             ],
-          ),
+          ],
         ),
       ],
     );

@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:couples_app/domain/models/device_status.dart';
+import 'package:couples_app/domain/models/doodle.dart';
 import 'package:couples_app/domain/models/heart_rate_sample.dart';
+import 'package:couples_app/domain/models/partner_status.dart';
 import 'package:couples_app/domain/models/utc_offset.dart';
 import 'package:couples_app/domain/models/ping.dart';
 import 'package:couples_app/ui/core/strings/app_strings.dart';
@@ -179,6 +181,59 @@ void main() {
     testWidgets('no received line when nothing has landed', (tester) async {
       await pumpCard(tester, onSendPing: (_) {});
       expect(find.byKey(const Key('partner-received-ping')), findsNothing);
+    });
+  });
+
+  group('received doodle', () {
+    testWidgets('uses the card width and keeps its details below the drawing', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1.0;
+      tester.view.physicalSize = const Size(360, 800);
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.dark(),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              padding: const EdgeInsets.all(20),
+              child: PartnerCard(
+                partnerName: 'mati',
+                status: PartnerStatus(
+                  userId: 'them',
+                  moodId: 'happy',
+                  note: '',
+                  sourceKind: SourceKind.phone,
+                  updated: DateTime.now(),
+                ),
+                phoneOnline: true,
+                desktopOnline: false,
+                partnerDoodle: Doodle(
+                  id: 'd1',
+                  coupleId: 'c1',
+                  authorId: 'them',
+                  imageUrl: 'https://example.invalid/doodle.png',
+                  created: DateTime.now(),
+                ),
+                onSendDoodle: () {},
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      final image = find.byKey(const Key('partner-doodle-image'));
+      final size = tester.getSize(image);
+      expect(size.width, greaterThan(250));
+      expect(size.height, size.width);
+      expect(
+        tester.getTopLeft(find.textContaining('from them')).dy,
+        greaterThan(tester.getBottomRight(image).dy),
+      );
+      expect(find.text(AppStrings.drawBackButton), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
   });
 
