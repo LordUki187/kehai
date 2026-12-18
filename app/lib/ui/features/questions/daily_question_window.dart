@@ -11,7 +11,7 @@ import 'daily_question_state.dart';
 import 'questions_view_model.dart';
 
 /// The daily-question RetroWindow (kb/features.md "Daily question, blind
-/// reveal"): the question in EN with PL underneath in smaller type — always
+/// reveal"): the question in EN with SL underneath in smaller type — always
 /// both, regardless of state — my answer input, the sealed waiting state,
 /// and the side-by-side reveal with a one-time sparkle when the partner's
 /// answer arrives live.
@@ -98,7 +98,7 @@ class _DailyQuestionWindowState extends State<DailyQuestionWindow> {
     _seedControllerOnce(question.myAnswer);
 
     return [
-      // The prompt: EN always on top, PL always underneath in smaller
+      // The prompt: EN always on top, SL always underneath in smaller
       // type — both languages, every time, regardless of state.
       Text(
         question.questionEn,
@@ -106,7 +106,7 @@ class _DailyQuestionWindowState extends State<DailyQuestionWindow> {
       ),
       const SizedBox(height: 4),
       Text(
-        question.questionPl,
+        question.questionSl,
         style: AppTextStyles.caption.copyWith(color: colors.mutedInk),
       ),
       const SizedBox(height: 12),

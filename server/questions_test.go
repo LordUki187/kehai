@@ -39,8 +39,11 @@ func TestQuestionTodayGetOrCreateIdempotent(t *testing.T) {
 	if first["question_en"] != second["question_en"] {
 		t.Fatalf("question changed between calls: %v vs %v", first["question_en"], second["question_en"])
 	}
-	if first["question_en"] == "" || first["question_pl"] == "" {
+	if first["question_en"] == "" || first["question_sl"] == "" {
 		t.Fatalf("expected non-empty bilingual question, got %v", first)
+	}
+	if first["question_pl"] != first["question_sl"] {
+		t.Fatalf("legacy field should carry the same Slovenian text, got %v", first)
 	}
 	if first["both_answered"] != false {
 		t.Fatalf("expected both_answered=false with nobody having answered, got %v", first["both_answered"])
@@ -57,6 +60,45 @@ func TestQuestionTodayGetOrCreateIdempotent(t *testing.T) {
 	}
 	if len(rows) != 1 {
 		t.Fatalf("expected exactly 1 question_days row, got %d", len(rows))
+	}
+}
+
+func TestQuestionTodayBackfillsSlovenian(t *testing.T) {
+	app := newTestApp(t)
+	srv := newTestServer(t, app)
+
+	tokenA, _, coupleID := pairedCouple(t, srv.URL)
+	first := getQuestionToday(t, srv.URL, tokenA)
+	dayRow, err := app.FindFirstRecordByFilter("question_days", "couple = {:c}", dbx.Params{"c": coupleID})
+	if err != nil {
+		t.Fatalf("find question_days row: %v", err)
+	}
+	dayRow.Set("question_pl", "Jaka drobna chwila z tego tygodnia?")
+	if err := app.Save(dayRow); err != nil {
+		t.Fatalf("seed legacy Polish translation: %v", err)
+	}
+
+	got := getQuestionToday(t, srv.URL, tokenA)
+	expected := ""
+	for _, q := range questionPack {
+		if q.EN == first["question_en"] {
+			expected = q.SL
+			break
+		}
+	}
+	if expected == "" {
+		t.Fatalf("could not find Slovenian translation for %v", first["question_en"])
+	}
+	if got["question_sl"] != expected || got["question_pl"] != expected {
+		t.Fatalf("expected Slovenian in both response fields, got %v", got)
+	}
+
+	stored, err := app.FindFirstRecordByFilter("question_days", "couple = {:c}", dbx.Params{"c": coupleID})
+	if err != nil {
+		t.Fatalf("reload question_days row: %v", err)
+	}
+	if stored.GetString("question_pl") != expected {
+		t.Fatalf("Slovenian translation was not persisted: %q", stored.GetString("question_pl"))
 	}
 }
 
@@ -392,23 +434,23 @@ func TestPickQuestionDeterministicAndAvoidsRecent(t *testing.T) {
 // batch — guard against the easy mistakes that come with hand-editing a
 // long literal (a pasted duplicate, a forgotten translation).
 func TestQuestionPackWellFormed(t *testing.T) {
-	if len(questionPack) < 100 {
-		t.Fatalf("expected the pack to hold roughly 120 entries, got %d", len(questionPack))
+	if len(questionPack) != 120 {
+		t.Fatalf("expected all 120 entries, got %d", len(questionPack))
 	}
 
 	seenEN := make(map[string]bool, len(questionPack))
-	seenPL := make(map[string]bool, len(questionPack))
+	seenSL := make(map[string]bool, len(questionPack))
 	for i, q := range questionPack {
-		if q.EN == "" || q.PL == "" {
-			t.Fatalf("entry %d has an empty EN or PL string: %+v", i, q)
+		if q.EN == "" || q.SL == "" {
+			t.Fatalf("entry %d has an empty EN or SL string: %+v", i, q)
 		}
 		if seenEN[q.EN] {
 			t.Fatalf("duplicate EN entry: %q", q.EN)
 		}
-		if seenPL[q.PL] {
-			t.Fatalf("duplicate PL entry: %q", q.PL)
+		if seenSL[q.SL] {
+			t.Fatalf("duplicate SL entry: %q", q.SL)
 		}
 		seenEN[q.EN] = true
-		seenPL[q.PL] = true
+		seenSL[q.SL] = true
 	}
 }

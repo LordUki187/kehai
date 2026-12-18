@@ -3,7 +3,7 @@ import '../../../domain/models/ping.dart';
 
 /// Centralized user-facing copy. Keeping every string here (instead of
 /// inline in widgets) means swapping to real l10n (ARB files, per
-/// design-language.md "Polish + English localization from day one") later
+/// design-language.md "Slovenian + English localization from day one") later
 /// is a mechanical move, not a rewrite. Voice: warm, plain, sentence case,
 /// quiet visual accents and honest errors.
 ///
@@ -668,7 +668,7 @@ class AppStrings {
   static const calendarPrevMonthTooltip = 'previous month';
   static const calendarNextMonthTooltip = 'next month';
 
-  // Weekday header, Monday-first (Polish convention).
+  // Weekday header, Monday-first (Slovenian convention).
   static const calendarWeekdayMon = 'Mo';
   static const calendarWeekdayTue = 'Tu';
   static const calendarWeekdayWed = 'We';

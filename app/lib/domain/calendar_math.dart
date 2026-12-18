@@ -1,5 +1,5 @@
 /// Pure, timezone-safe calendar math: month grid layout (Monday-first, per
-/// Polish convention), day-bucketing events (including ones that cross
+/// Slovenian convention), day-bucketing events (including ones that cross
 /// midnight or run all day), and picking the "upcoming" set for the strip
 /// under the grid. Same philosophy as `lib/domain/day_math.dart` — every
 /// comparison truncates to local year/month/day first so "today" always

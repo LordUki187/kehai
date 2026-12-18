@@ -62,7 +62,7 @@ DailyQuestion _q({
 }) => DailyQuestion(
   date: '2026-08-23',
   questionEn: "What's a small moment from this week?",
-  questionPl: 'Jaka drobna chwila z tego tygodnia?',
+  questionSl: 'Kateri majhen trenutek s tega tedna?',
   myAnswer: myAnswer,
   partnerAnswer: partnerAnswer,
   bothAnswered: bothAnswered,

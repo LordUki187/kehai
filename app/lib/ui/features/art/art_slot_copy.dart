@@ -3,7 +3,7 @@ import '../../core/strings/app_strings.dart';
 
 /// The artist's words for each slot. Kept out of [ArtSlot] itself so the
 /// domain layer stays free of UI copy (same split as `NoteColor` vs. its
-/// labels) — and so the eventual Polish l10n only has to touch AppStrings.
+/// labels) — and so the eventual Slovenian l10n only has to touch AppStrings.
 String artSlotLabel(ArtSlot slot) => switch (slot) {
   ArtSlot.background => AppStrings.artSlotBackground,
   ArtSlot.base => AppStrings.artSlotBase,

@@ -8,7 +8,7 @@ void main() {
       final q = DailyQuestion.fromJson({
         'date': '2026-08-23',
         'question_en': "What's a small moment from this week?",
-        'question_pl': 'Jaka drobna chwila z tego tygodnia?',
+        'question_sl': 'Kateri majhen trenutek s tega tedna?',
         'my_answer': null,
         'partner_answer': null,
         'both_answered': false,
@@ -16,7 +16,7 @@ void main() {
 
       expect(q.date, '2026-08-23');
       expect(q.questionEn, "What's a small moment from this week?");
-      expect(q.questionPl, 'Jaka drobna chwila z tego tygodnia?');
+      expect(q.questionSl, 'Kateri majhen trenutek s tega tedna?');
       expect(q.myAnswer, isNull);
       expect(q.partnerAnswer, isNull);
       expect(q.bothAnswered, isFalse);
@@ -26,7 +26,7 @@ void main() {
       final q = DailyQuestion.fromJson({
         'date': '2026-08-23',
         'question_en': 'q',
-        'question_pl': 'p',
+        'question_sl': 'p',
         'my_answer': 'pierogi',
         'partner_answer': null,
         'both_answered': false,
@@ -41,7 +41,7 @@ void main() {
       final q = DailyQuestion.fromJson({
         'date': '2026-08-23',
         'question_en': 'q',
-        'question_pl': 'p',
+        'question_sl': 'p',
         'my_answer': 'pierogi',
         'partner_answer': 'żurek',
         'both_answered': true,
@@ -52,12 +52,20 @@ void main() {
       expect(q.bothAnswered, isTrue);
     });
 
+    test('legacy server field remains readable during server upgrades', () {
+      final q = DailyQuestion.fromJson(const {
+        'question_pl': 'Kaj majhnega si danes opazil/a?',
+      });
+
+      expect(q.questionSl, 'Kaj majhnega si danes opazil/a?');
+    });
+
     test('missing keys fall back to safe empty defaults, not a throw', () {
       final q = DailyQuestion.fromJson(const {});
 
       expect(q.date, '');
       expect(q.questionEn, '');
-      expect(q.questionPl, '');
+      expect(q.questionSl, '');
       expect(q.myAnswer, isNull);
       expect(q.partnerAnswer, isNull);
       expect(q.bothAnswered, isFalse);

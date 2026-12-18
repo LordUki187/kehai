@@ -45,6 +45,23 @@ func pickQuestion(coupleID, date string, recentEN map[string]bool) QuestionPackE
 	return questionPack[start]
 }
 
+// syncSlovenianTranslation updates a previously created day in place. The
+// original question_pl storage key stays for schema and older-client
+// compatibility, but its content is now Slovenian.
+func syncSlovenianTranslation(app core.App, day *core.Record) error {
+	for _, q := range questionPack {
+		if q.EN != day.GetString("question_en") {
+			continue
+		}
+		if day.GetString("question_pl") == q.SL {
+			return nil
+		}
+		day.Set("question_pl", q.SL)
+		return app.Save(day)
+	}
+	return nil
+}
+
 // getOrCreateQuestionDay fetches (or, on the first ask for a given
 // couple+date, creates) that day's question_days row. Both partners' apps
 // may call this at roughly the same moment on a fresh day; the
@@ -58,6 +75,9 @@ func getOrCreateQuestionDay(app core.App, coupleID, date string) (*core.Record, 
 		dbx.Params{"couple": coupleID, "date": date},
 	)
 	if err == nil {
+		if err := syncSlovenianTranslation(app, existing); err != nil {
+			return nil, err
+		}
 		return existing, nil
 	}
 
@@ -85,7 +105,7 @@ func getOrCreateQuestionDay(app core.App, coupleID, date string) (*core.Record, 
 	day.Set("couple", coupleID)
 	day.Set("date", date)
 	day.Set("question_en", q.EN)
-	day.Set("question_pl", q.PL)
+	day.Set("question_pl", q.SL)
 	if err := app.Save(day); err != nil {
 		again, ferr := app.FindFirstRecordByFilter(
 			"question_days",
@@ -194,10 +214,13 @@ func questionToday(e *core.RequestEvent) error {
 		}
 	}
 
+	slovenian := day.GetString("question_pl")
 	return e.JSON(http.StatusOK, map[string]any{
-		"date":           date,
-		"question_en":    day.GetString("question_en"),
-		"question_pl":    day.GetString("question_pl"),
+		"date":        date,
+		"question_en": day.GetString("question_en"),
+		"question_sl": slovenian,
+		// Older clients still read the original field. It carries Slovenian too.
+		"question_pl":    slovenian,
 		"my_answer":      myAnswer,
 		"partner_answer": partnerAnswer,
 		"both_answered":  bothAnswered,

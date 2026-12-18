@@ -14,7 +14,7 @@ class DailyQuestion {
   const DailyQuestion({
     required this.date,
     required this.questionEn,
-    required this.questionPl,
+    required this.questionSl,
     required this.myAnswer,
     required this.partnerAnswer,
     required this.bothAnswered,
@@ -23,7 +23,7 @@ class DailyQuestion {
   /// YYYY-MM-DD, server clock (UTC) — see questions.go's `todayDate`.
   final String date;
   final String questionEn;
-  final String questionPl;
+  final String questionSl;
 
   /// Null until the caller has answered today.
   final String? myAnswer;
@@ -36,7 +36,11 @@ class DailyQuestion {
     return DailyQuestion(
       date: json['date'] as String? ?? '',
       questionEn: json['question_en'] as String? ?? '',
-      questionPl: json['question_pl'] as String? ?? '',
+      // question_pl is the pre-Slovenian server's legacy field name.
+      questionSl:
+          json['question_sl'] as String? ??
+          json['question_pl'] as String? ??
+          '',
       myAnswer: json['my_answer'] as String?,
       partnerAnswer: json['partner_answer'] as String?,
       bothAnswered: json['both_answered'] as bool? ?? false,

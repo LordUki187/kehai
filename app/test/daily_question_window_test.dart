@@ -28,7 +28,7 @@ class _StubQuestions extends QuestionRepository {
     response = DailyQuestion(
       date: response.date,
       questionEn: response.questionEn,
-      questionPl: response.questionPl,
+      questionSl: response.questionSl,
       myAnswer: text,
       partnerAnswer: response.partnerAnswer,
       bothAnswered: response.bothAnswered,
@@ -42,7 +42,7 @@ class _StubQuestions extends QuestionRepository {
 }
 
 const _en = "What's a small moment from this week?";
-const _pl = 'Jaka drobna chwila z tego tygodnia?';
+const _sl = 'Kateri majhen trenutek s tega tedna?';
 
 DailyQuestion _q({
   String? myAnswer,
@@ -51,7 +51,7 @@ DailyQuestion _q({
 }) => DailyQuestion(
   date: '2026-08-23',
   questionEn: _en,
-  questionPl: _pl,
+  questionSl: _sl,
   myAnswer: myAnswer,
   partnerAnswer: partnerAnswer,
   bothAnswered: bothAnswered,
@@ -84,7 +84,7 @@ void main() {
 
     expect(find.text(AppStrings.questionsTitle), findsOneWidget);
     expect(find.text(_en), findsOneWidget);
-    expect(find.text(_pl), findsOneWidget);
+    expect(find.text(_sl), findsOneWidget);
     expect(find.text(AppStrings.questionsSubmit), findsOneWidget);
     expect(find.text(AppStrings.questionsWaitingTitle), findsNothing);
     expect(find.text(AppStrings.questionsYourAnswerLabel), findsNothing);
@@ -99,7 +99,7 @@ void main() {
     await _pumpWindow(tester, _q(myAnswer: 'pierogi, obviously'));
 
     expect(find.text(_en), findsOneWidget);
-    expect(find.text(_pl), findsOneWidget);
+    expect(find.text(_sl), findsOneWidget);
     expect(find.text(AppStrings.questionsWaitingTitle), findsOneWidget);
     expect(find.text(AppStrings.questionsWaitingBody), findsOneWidget);
     expect(find.text(AppStrings.questionsUpdateAnswer), findsOneWidget);
@@ -122,7 +122,7 @@ void main() {
     );
 
     expect(find.text(_en), findsOneWidget);
-    expect(find.text(_pl), findsOneWidget);
+    expect(find.text(_sl), findsOneWidget);
     expect(find.text(AppStrings.questionsRevealedTitle), findsOneWidget);
     expect(find.text(AppStrings.questionsYourAnswerLabel), findsOneWidget);
     expect(find.text(AppStrings.questionsPartnerAnswerLabel), findsOneWidget);
